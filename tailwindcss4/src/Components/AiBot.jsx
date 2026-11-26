@@ -15,25 +15,25 @@ function AiBot({
   const botTimer = useRef(null);
   const unlockTimer = useRef(null);
 
-  // useEffect(() => {
-  //   return () => {
-  //     clearTimeout(botTimer.current);
-  //     clearTimeout(unlockTimer.current);
-  //   };
-  // }, []);
+  useEffect(() => {
+    return () => {
+      clearTimeout(botTimer.current);
+      clearTimeout(unlockTimer.current);
+    };
+  }, []);
 
   function pagesAutoMess() {
     if (isBotBusy.current) return;
 
     isBotBusy.current = true;
 
-    // if (activePage === 1) {
-    //   setOpenMess("instruction");
+    if (activePage === 1) {
+      setOpenMess("instruction");
 
-    //   unlockTimer.current = setTimeout(() => {
-    //     isBotBusy.current = false;
-    //   }, 20000);
-    // }
+      unlockTimer.current = setTimeout(() => {
+        isBotBusy.current = false;
+      }, 20000);
+    }
     if (activePage === 2) {
       setOpenMess("about-intro");
 
@@ -42,7 +42,7 @@ function AiBot({
 
         unlockTimer.current = setTimeout(() => {
           isBotBusy.current = false;
-        }, 6000);
+        }, 11000);
       }, 100);
     }
     if (activePage === 3) {

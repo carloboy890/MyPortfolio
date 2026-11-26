@@ -45,7 +45,7 @@ function MyProjectsNew({
 
   return (
     <div
-      className="absolute text-black w-full h-full rounded-4xl flex justify-center items-center border-1 flex-col"
+      className="absolute text-black w-full h-full flex justify-center items-center flex-col"
       ref={sectionRef}
     >
       <motion.div

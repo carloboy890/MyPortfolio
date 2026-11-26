@@ -224,11 +224,8 @@ function MiniSiri({
             <button className="text-cyan-400 cursor-pointer">AI Bot</button>
           </motion.div>
           <motion.div
-            className={`rounded-4xl w-20 p-2 absolute flex justify-center items-center border-1 cursor-pointer bg-amber-50 ${
-              close
-                ? "pointer-events-auto cursor-pointer"
-                : "pointer-events-none"
-            }`}
+            className="rounded-4xl w-20 p-2 absolute flex justify-center items-center border-1 bg-amber-50
+          cursor-not-allowed"
             initial={{ opacity: 0, y: 0, x: 100 }}
             whileInView={{}}
             onViewportEnter={() => setHasEntered(true)}

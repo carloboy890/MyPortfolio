@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;1,500&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;1,500&family=Tiny5&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Coiny&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Coiny&family=Handlee&display=swap");
 @import "tailwindcss";
 @plugin "daisyui";
 
@@ -28,6 +29,7 @@ body {
   --font-Jost: Jost, sans-serif;
   --font-Tiny5: Tiny5, sans-serif;
   --font-Coiny: "Coiny", system-ui;
+  --font-handlee: "Handlee", cursive;
 }
 
 .card {

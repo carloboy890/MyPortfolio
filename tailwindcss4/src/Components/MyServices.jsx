@@ -48,7 +48,7 @@ function MyServices() {
   return (
     <div
       className="relative w-full flex h-full 
-    max-lg:flex-col max-lg:space-y-5 max-lg:justify-center"
+    max-lg:flex-col max-lg:space-y-5 max-lg:justify-center border-1"
     >
       {/* output */}
       <div

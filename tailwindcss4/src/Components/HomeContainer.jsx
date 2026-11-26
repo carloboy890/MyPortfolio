@@ -33,7 +33,6 @@ const HomeContainer = ({
   setOnBtnSwitch,
   exploreTimer,
 }) => {
-  // const location = useLocation();
   const [lineExpanded, setLineExpanded] = useState(false);
   const [showLogos, setShowLogos] = useState(false);
 
@@ -59,10 +58,6 @@ const HomeContainer = ({
 
     return () => clearTimeout(timer);
   }, []);
-
-  // console.log("HomeContainer Rendered");
-  // console.count(`showArrow: ${showArrow}`);
-  // console.log(`showArrow: ${showArrow}`);
 
   return (
     <div className="relative h-auto w-full flex items-center flex-col font-Jost rounded-t-4xl">
@@ -149,17 +144,17 @@ const HomeContainer = ({
                       )}
                       <motion.img
                         src={jsLogoBox}
-                        // onMouseEnter={() => {
-                        //   clearTimeout(exploreTimer.current);
-                        //   onBtnEnter({
-                        //     buttonId: "skill-javascript",
-                        //     activePage,
-                        //     setOnBtnSwitch,
-                        //     setResultMess,
-                        //     exploreTimer,
-                        //   });
-                        // }}
-                        // onMouseLeave={() => setResultMess(null)}
+                        onMouseEnter={() => {
+                          clearTimeout(exploreTimer.current);
+                          onBtnEnter({
+                            buttonId: "skill-javascript",
+                            activePage,
+                            setOnBtnSwitch,
+                            setResultMess,
+                            exploreTimer,
+                          });
+                        }}
+                        onMouseLeave={() => setResultMess(null)}
                         alt="jsLogoBox"
                         className={`size-[clamp(10px,3vw,40px)] relative top-[28%] left-[9%] max-2xl:left-[12%]  z-11 ${openAiBot ? "cursor-pointer" : ""}
                         max-xl:left-[5%] max-xl:top-[32%]
@@ -383,6 +378,7 @@ const HomeContainer = ({
           <div className="absolute inset-0 z-5 rounded-t-4xl bg-black/60 pointer-events-none" />
         )}
       </div>
+      <div className="max-md:w-full max-md:h-10"></div>
     </div>
   );
 };

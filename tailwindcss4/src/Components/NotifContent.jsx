@@ -7,11 +7,11 @@ function NotifContent() {
       title: "Website Assistant",
       desc: "An AI assistant for the portfolio. (Responsive Coming Soon!)",
     },
-    // {
-    //   id: 2,
-    //   title: "New Projects",
-    //   desc: "More React and MERN projects coming soon.",
-    // },
+    {
+      id: 2,
+      title: "Direct Chat",
+      desc: "Direct Chat (Coming Soon!)",
+    },
     // {
     //   id: 3,
     //   title: "Portfolio Update",

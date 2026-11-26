@@ -242,7 +242,8 @@ function HomeContainerCardDesc(props) {
               className="flex gap-2 justify-start pl-23 mt-25
               max-lg:hidden
               max-md:pl-0 max-md:gap-1 max-md:flex max-md:animate-none max-md:justify-center
-              max-sm:gap-0"
+              max-sm:gap-0
+              max-sm:mt-10"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: false, amount: 0.5 }}

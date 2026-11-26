@@ -32,7 +32,7 @@ function AboutContainerCardDesc(props) {
                   max-2xl:text-[1rem] max-2xl:text-base/7
                   max-xl:text-[0.85rem] max-xl:text-base/7 max-xl:-mb-2 
                   max-lg:text-center
-                  max-md:mt-10 max-md:text-center 
+                  max-md:mt-10 max-md:text-center max-md:text-[0.8rem]
                   max-sm:text-[0.7rem]"
           >
             {props.description}
@@ -89,7 +89,8 @@ function AboutContainerCardDesc(props) {
             }}
             onMouseLeave={() => props.setResultMess(null)}
             onClick={() => window.open(myResume, "_blank")}
-            className="shadow__btn cursor-pointer !text-[0.8rem]"
+            className="shadow__btn cursor-pointer !text-[0.8rem]
+            max-sm:!text-[0.6rem] max-sm:!w-32"
           >
             View Resume
           </button>

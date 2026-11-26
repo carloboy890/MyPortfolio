@@ -65,8 +65,6 @@ function Hire() {
     },
   };
 
-  console.log("Hire page");
-
   return (
     <div
       className="relative h-full flex flex-col w-[60%]

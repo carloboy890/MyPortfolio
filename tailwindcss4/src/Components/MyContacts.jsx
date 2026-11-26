@@ -95,7 +95,7 @@ function MyContacts() {
           </div>
           <div
             className="h-[15%] flex rounded-2xl bg-gray-900 justify-around items-center
-          max-sm:h-[30%]"
+          max-sm:h-[30%] max-sm:p-3"
           >
             <motion.div
               className="text-center"
@@ -106,7 +106,7 @@ function MyContacts() {
             >
               <div
                 className="text-4xl bg-gradient-to-r from-white to-cyan-400 bg-clip-text text-transparent font-bold 
-              max-md:text-3xl max-sm:text-3xl"
+              max-md:text-3xl max-sm:text-2xl"
               >
                 5+
               </div>
@@ -126,7 +126,7 @@ function MyContacts() {
             >
               <div
                 className="text-4xl bg-gradient-to-r from-white to-cyan-400 bg-clip-text text-transparent font-bold
-                max-md:text-3xl max-sm:text-3xl"
+                max-md:text-3xl max-sm:text-2xl"
               >
                 100%
               </div>
