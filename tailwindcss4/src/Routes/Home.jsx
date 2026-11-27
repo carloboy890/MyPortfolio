@@ -198,14 +198,17 @@ const Home = () => {
           <motion.img
             src={earthGreenBG}
             alt="earth green backGround"
-            className="absolute inset-0 w-full h-full object-cover opacity-70
-              max-sm:"
-            {...(!isMd && {
-              initial: { opacity: 1, x: 300 },
-              whileInView: { opacity: 0.7, x: 0 },
-              viewport: { once: false, amount: 0.5 },
-              transition: { duration: 2 },
-            })}
+            className="absolute inset-0 w-full h-full object-cover opacity-70"
+            // {...(!isMd && {
+            //   initial: { opacity: 1, x: 300 },
+            //   whileInView: { opacity: 0.7, x: 0 },
+            //   viewport: { once: false, amount: 0.5 },
+            //   transition: { duration: 2 },
+            // })}
+            initial={{ opacity: 1, x: 200 }}
+            whileInView={{ opacity: 0.7, x: 0 }}
+            viewport={{ once: false, amount: 0.5 }}
+            transition={{ duration: 2 }}
           />
           <MotionConfig>
             <AboutContainer
@@ -220,8 +223,7 @@ const Home = () => {
           ref={hireRef}
           onViewportEnter={() => setActivePage(3)}
           viewport={{ root: scrollContainerRef, amount: 0.5 }}
-          className="relative h-[100vh] justify-center items-center flex snap-start
-            pt-20 bg-[#090909] max-sm:h-auto"
+          className="relative h-[100vh] justify-center items-center flex snap-start bg-[#090909] max-sm:h-auto"
         >
           <MotionConfig reducedMotion={isMd ? "always" : "never"}>
             <Hire
@@ -249,7 +251,7 @@ const Home = () => {
           <div
             ref={experienceRef}
             className="relative h-[75vh] rounded-t-4xl w-full flex-col flex bg-[#090909] 
-            max-xl:h-auto"
+            max-lg:h-auto"
           >
             <MotionConfig reducedMotion={isMd ? "always" : "never"}>
               <MyExperience
@@ -261,8 +263,8 @@ const Home = () => {
             </MotionConfig>
           </div>
           <div
-            className="relative h-[60vh] rounded-b-4xl w-full flex-col flex bg-[#090909]
-            max-xl:h-auto"
+            className="relative h-[75vh] rounded-b-4xl w-full flex-col flex bg-[#090909]
+            max-lg:h-auto"
           >
             {" "}
             <MotionConfig reducedMotion={isMd ? "always" : "never"}>

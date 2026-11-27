@@ -22,7 +22,7 @@ function MyContacts() {
           initial={{ opacity: 0, x: -300 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
-          viewport={{ once: false, amount: 0.5 }}
+          viewport={{ once: false, amount: 0 }}
         >
           Let's Create Something{" "}
           <span
@@ -44,7 +44,7 @@ function MyContacts() {
           initial={{ opacity: 0, x: 300 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
-          viewport={{ once: false, amount: 0.5 }}
+          viewport={{ once: false, amount: 0 }}
         >
           Have an idea, a project, or just want to connect? I'd love to hear
           from you.

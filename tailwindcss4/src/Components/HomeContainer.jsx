@@ -60,12 +60,15 @@ const HomeContainer = ({
   }, []);
 
   return (
-    <div className="relative h-auto w-full flex items-center flex-col font-Jost rounded-t-4xl">
+    <div
+      className="relative h-auto w-full flex items-center flex-col font-Jost
+    max-md:justify-center max-md:pt-23"
+    >
       <div
         className="relative flex w-full h-full z-10 p-15
         max-xl:p-10
         max-lg:p-0
-      max-md:flex-col-reverse"
+      max-md:flex-col-reverse max-md:h-full"
       >
         <div
           className="flex text-white h-full w-[50%] max-2xl:h-full

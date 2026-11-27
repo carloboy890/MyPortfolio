@@ -23,7 +23,7 @@ function MySkillsXLBelow({
       <div className="flex gap-3 rounded-2xl">
         <motion.div
           className="rounded-2xl border-white/20 bg-white/10 backdrop-blur-xl shadow-lg shadow-black/20 flex flex-col justify-center p-10 space-y-5
-        max-lg:p-5 max-lg:w-[55%]
+        max-lg:p-5 max-lg:w-1/2
         max-sm:space-y-3"
           initial={{ opacity: 0, x: -200 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -51,7 +51,7 @@ function MySkillsXLBelow({
         </motion.div>
         <motion.div
           className="grid grid-cols-2 grid-rows-2 gap-3 
-        max-lg:gap-2 max-xl:w-[45%]"
+        max-lg:gap-2 max-xl:w-1/2"
           initial={{ opacity: 0, x: 200 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0 }}

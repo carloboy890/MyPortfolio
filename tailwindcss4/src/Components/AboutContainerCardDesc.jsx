@@ -13,14 +13,14 @@ function AboutContainerCardDesc(props) {
         <div className="animate-sm-lg space-y-5">
           <h2
             className="text-3xl sm:text-4xl font-bold
-                max-lg:text-center
-                max-md:text-center max-md:mb-5"
+                max-xl:text-center
+                max-md:text-center max-md:mb-5 "
           >
             {props.title}
           </h2>
           <div
             className="flex flex-wrap gap-3 text-sm sm:text-base font-semibold
-                  max-lg:justify-center
+                  max-xl:justify-center
                   max-md:flex max-md:justify-center"
           >
             <span>{props.employmentType1}</span>
