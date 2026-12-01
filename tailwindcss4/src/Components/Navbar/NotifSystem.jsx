@@ -12,8 +12,8 @@ function NotifSystem({ setOpenNotif }) {
         }}
         className="group relative cursor-pointer scale-80
         max-2xl:scale-70 max-2xl:pb-3
-        max-xl:scale-65
-         max-lg:scale-65 max-lg:w-full 
+        max-xl:scale-55
+         max-lg:scale-55 max-lg:w-full 
          max-sm:scale-55"
       >
         <div className="absolute -right-2 -top-2 z-10">

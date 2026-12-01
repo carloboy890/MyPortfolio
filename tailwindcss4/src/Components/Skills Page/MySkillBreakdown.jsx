@@ -1,6 +1,6 @@
 import React from "react";
 import MySkillProgress from "./MySkillProgress";
-import SkillCardDesc from "../SkillCardDesc";
+import SkillCardDesc from "./SkillCardDesc";
 
 function MySkillBreakdown(props) {
   return (
@@ -50,6 +50,7 @@ function MySkillBreakdown(props) {
       <div className="h-[70%] flex flex-col justify-end">
         <div
           className="h-[30%] space-y-3
+          max-xl:space-y-1
         max-lg:space-y-1"
         >
           <div
@@ -71,6 +72,7 @@ function MySkillBreakdown(props) {
         </div>
         <div
           className="h-[30%] space-y-3
+          max-xl:space-y-1
         max-lg:space-y-1"
         >
           <div
@@ -92,6 +94,7 @@ function MySkillBreakdown(props) {
         </div>
         <div
           className="h-[30%] space-y-3
+          max-xl:space-y-1
         max-lg:space-y-1"
         >
           <div

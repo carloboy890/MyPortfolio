@@ -1,4 +1,4 @@
-import UdemyLogo from "../assets/Udemy_Logo_1.png";
+import UdemyLogo from "../../assets/Udemy_Logo_1.png";
 
 const MyExperienceCardDesc = [
   {

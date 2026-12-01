@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from "react";
-import MySkillsLogos from "./MySkillsLogos";
-import SkillCardDesc from "../SkillCardDesc";
-import MySkillBreakdown from "./MySkillBreakdown";
-import MySkillWebTemp from "./MySkillWebTemp";
-import TopRightArrow from "../../assets/skillsLogos/TopRightArrow.png";
+import SkillCardDesc from "./SkillCardDesc";
 import MySkillsXLUp from "./MySkillsXLUp";
 import MySkillsXLBelow from "./MySkillsXLBelow";
 import MySkillGDStyle from "./MySkillGDStyle";

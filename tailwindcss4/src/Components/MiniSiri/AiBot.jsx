@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { motion, MotionConfig } from "framer-motion";
-import { page2Mess } from "./aiAssistant/aiUtils/aiPage2to6";
+import { page2Mess } from "../aiAssistant/aiUtils/aiPage2to6";
 
 function AiBot({
   openAiBot,

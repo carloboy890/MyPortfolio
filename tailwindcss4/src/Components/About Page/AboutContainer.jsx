@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import "./AboutContainer.css";
-import pic3 from "../assets/pic3.jpg";
-import LineStyle from "./LineStyle";
-import AboutContainerCardDesc from "./AboutContainerCardDesc";
-import AboutContainerDesc from "./AboutContainerDesc";
+import pic3 from "../../assets/pic3.jpg";
+import LineStyle from "../LineStyle";
+import AboutContainerCardDesc from "../About Page/AboutContainerCardDesc";
+import AboutContainerDesc from "../About Page/AboutContainerDesc";
 import { motion } from "framer-motion";
 
 const AboutContainer = ({

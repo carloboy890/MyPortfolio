@@ -1,17 +1,16 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSquareArrowUpRight } from "@fortawesome/free-solid-svg-icons";
-import playButton from "../assets/playButton.gif";
-import arrowView from "../assets/arrowView.gif";
-import myWorkplace1 from "../assets/myWorkplace1.mp4";
-import ContactSMDesc from "./ContactSMDesc";
-import ContactSM from "./ContactSM";
+import playButton from "../../assets/playButton.gif";
+import arrowView from "../../assets/arrowView.gif";
+import myWorkplace1 from "../../assets/myWorkplace1.mp4";
+import ContactSMDesc from "../Contact Page/ContactSMDesc";
+import ContactSM from "../Contact Page/ContactSM";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import beatAnimation from "../assets/beatAnimation.gif";
-import springArrow from "../assets/springArrow.gif";
-import AiMessages from "./AiMessageDesc";
-import { onBtnEnter } from "./aiAssistant/aiUtils/onBtnEnter";
+import beatAnimation from "../../assets/beatAnimation.gif";
+import springArrow from "../../assets/springArrow.gif";
+import { onBtnEnter } from "../aiAssistant/aiUtils/onBtnEnter";
 
 function HomeContainerCardDesc(props) {
   const navigate = useNavigate();

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import ServicesButtons from "./ServicesButtons";
-import EmblaServiceDesc from "../EmblaServiceDesc";
-import { motion } from "framer-motion";
+import EmblaServiceDesc from "./EmblaServiceDesc";
+import { easeInOut, motion } from "framer-motion";
 
 function MyService() {
   const [openServiceBtn, setOpenServiceBtn] = useState(false);
@@ -55,7 +55,7 @@ function MyService() {
             initial={{ opacity: 0, x: -300 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.7, ease: easeInOut }}
           >
             <div
               className="text-[clamp(1.4rem,2.6vw,3.6rem)] leading-[clamp(0.1,1,2)] font-bold max-sm:h-[50px]
@@ -80,7 +80,7 @@ function MyService() {
             initial={{ opacity: 0, x: 300 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.7, ease: easeInOut }}
           >
             <img
               src={serviceBtnText.logo || EmblaServiceDesc[0].logo}
@@ -99,7 +99,7 @@ function MyService() {
           initial={{ opacity: 0, y: 150 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.7, ease: easeInOut }}
         >
           {EmblaServiceDesc.map((item) => {
             return (

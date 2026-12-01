@@ -1,7 +1,7 @@
 import React from "react";
-import WeatherAppCardStyle from "../OtherProjects/WeatherApps/WeatherAppCardStyle";
-import MovieAppCardStyle from "../OtherProjects/MovieApps/MovieAppCardStyle";
-import FreeCommentAppCardStyle from "../OtherProjects/FreeComment/FreeCommentAppCardStyle";
+import WeatherAppCardStyle from "../../OtherProjects/WeatherApps/WeatherAppCardStyle";
+import MovieAppCardStyle from "../../OtherProjects/MovieApps/MovieAppCardStyle";
+import FreeCommentAppCardStyle from "../../OtherProjects/FreeComment/FreeCommentAppCardStyle";
 
 function ProjectsChoicesMD({ isMd, showComponent }) {
   return (

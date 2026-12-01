@@ -7,7 +7,7 @@ import EmailSending from "./EmailSending";
 function MyContacts() {
   return (
     <div
-      className="relative h-full w-full
+      className="relative h-full w-full pt-5
     max-sm:pt-10 max-sm:space-y-5"
     >
       <div
@@ -16,7 +16,7 @@ function MyContacts() {
       >
         <motion.div
           className="text-[4rem] font-Jost font-bold 
-          max-lg:text-[2.5rem]
+          max-xl:text-[2.5rem]
           max-md:text-[2rem]
           max-sm:text-[1.3rem]"
           initial={{ opacity: 0, x: -300 }}
@@ -38,6 +38,7 @@ function MyContacts() {
         </motion.div>
         <motion.div
           className="text-2xl 
+          max-xl:text-xl
           max-lg:text-[0.9rem]
           max-md:text-[0.7rem]
           max-sm:text-[0.5rem]"

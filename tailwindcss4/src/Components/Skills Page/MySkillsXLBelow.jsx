@@ -1,5 +1,5 @@
 import React from "react";
-import SkillCardDesc from "../SkillCardDesc";
+import SkillCardDesc from "./SkillCardDesc";
 import TopRightArrow from "../../assets/skillsLogos/TopRightArrow.png";
 import MySkillsLogos from "./MySkillsLogos";
 import MySkillBreakdown from "./MySkillBreakdown";

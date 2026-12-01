@@ -1,4 +1,4 @@
-import AiMessages from "../../AiMessageDesc";
+import AiMessages from "../../MiniSiri/AiMessageDesc";
 
 export function page1Mess({
   openMess,

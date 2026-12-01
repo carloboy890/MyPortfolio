@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
-import iphoneFrame from "../assets/iphoneFrame.png";
+import iphoneFrame from "../../assets/iphoneFrame.png";
 import { motion, useInView } from "framer-motion";
-import VideoGameVid from "../assets/VideoGameVid.gif";
-import GameProjects from "../GameProject/GameProjects";
-import OtherProjects from "../OtherProjects/OtherProjects";
-import GameProjects1 from "../GameProject/GameProjects1";
-import OtherProjects1 from "../OtherProjects/OtherProjects1";
-import FloatingProjects from "./floatingProjects";
-import GamesChoicesMD from "./GamesChoicesMD";
-import ProjectsChoicesMD from "./ProjectsChoicesMD";
+// import VideoGameVid from "../assets/VideoGameVid.gif";
+import GameProjects from "../../GameProject/GameProjects";
+import OtherProjects from "../../OtherProjects/OtherProjects";
+import GameProjects1 from "../../GameProject/GameProjects1";
+import OtherProjects1 from "../../OtherProjects/OtherProjects1";
+import FloatingProjects from "../Project Page/FloatingProjects";
+import GamesChoicesMD from "../Project Page/GamesChoicesMD";
+import ProjectsChoicesMD from "../Project Page/ProjectsChoicesMD";
 
 function MyProjectsNew({
   activePage,

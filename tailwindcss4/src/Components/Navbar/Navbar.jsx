@@ -1,8 +1,6 @@
-import "./Navbar.css";
-import "./AboutContainer.css";
-import NavbarLink from "./NavbarLink";
-import NotifSystem from "./NotifSystem";
-import NotifContent from "./NotifContent";
+import "../Navbar/Navbar.css";
+import NavbarLink from "../Navbar/NavbarLink";
+import NotifSystem from "../Navbar/NotifSystem";
 
 const Navbar = ({
   homeRef,

@@ -1,9 +1,9 @@
-import Responsiveness from "../assets/MyServiceFile/responsiveLogo.svg";
-import FigmaToCode from "../assets/MyServiceFile/FigmaToCodeLogo.svg";
-import OptimizePerformance from "../assets/MyServiceFile/OptimizePerformanceLogo.svg";
-import RestAPI from "../assets/MyServiceFile/restAPILogo.svg";
-import FixBug from "../assets/MyServiceFile/FixBugLogo.svg";
-import EmailAndCRUD from "../assets/MyServiceFile/EmailAndCRUDLogo.svg";
+import Responsiveness from "../../assets/MyServiceFile/responsiveLogo.svg";
+import FigmaToCode from "../../assets/MyServiceFile/FigmaToCodeLogo.svg";
+import OptimizePerformance from "../../assets/MyServiceFile/OptimizePerformanceLogo.svg";
+import RestAPI from "../../assets/MyServiceFile/restAPILogo.svg";
+import FixBug from "../../assets/MyServiceFile/FixBugLogo.svg";
+import EmailAndCRUD from "../../assets/MyServiceFile/EmailAndCRUDLogo.svg";
 
 const EmblaServiceDesc = [
   {

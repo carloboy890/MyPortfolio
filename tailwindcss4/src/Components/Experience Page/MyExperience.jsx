@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import MyExperienceCard from "./MyExperienceCard";
 import MyExperienceCardDesc from "./MyExperienceCardDesc";
-import { motion } from "framer-motion";
-import MERNStackCert from "../assets/MERNStackCert.jpg";
-import UdemyCert1 from "../assets/UdemyCert1.jpg";
+import { easeInOut, motion } from "framer-motion";
+import MERNStackCert from "../../assets/MERNStackCert.jpg";
+import UdemyCert1 from "../../assets/UdemyCert1.jpg";
 
 function MyExperience({ setCerts, certs }) {
   const [isMd, setIsMd] = useState(window.innerWidth < 768);
@@ -36,6 +36,7 @@ function MyExperience({ setCerts, certs }) {
           >
             <motion.div
               className="text-6xl font-Jost font-bold text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.7)] animate-pulse
+              max-xl:text-5xl
         max-sm:text-4xl"
               variants={animate}
               initial={{ opacity: 0, x: 100 }}
@@ -47,6 +48,7 @@ function MyExperience({ setCerts, certs }) {
             </motion.div>
             <motion.div
               className="text-xl font-Jost 
+              max-xl:text-[1rem]
               max-sm:text-[0.8rem]"
               variants={animate}
               initial="initial"
@@ -73,7 +75,7 @@ function MyExperience({ setCerts, certs }) {
                 variants={animate}
                 initial="initial"
                 whileInView="whileInView"
-                transition={{ duration: 0.8, delay: 0.5 }}
+                transition={{ duration: 0.8, delay: 0.5, ease: easeInOut }}
                 viewport={{ once: false, amount: 0.5 }}
               >
                 <MyExperienceCard {...MyExperienceCardDesc[0]} />

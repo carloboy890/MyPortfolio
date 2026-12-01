@@ -128,7 +128,9 @@
 .line {
   width: 0;
   opacity: 0;
-  transition: width 0.4s ease-out, opacity 0.8s ease-out;
+  transition:
+    width 0.4s ease-out,
+    opacity 0.8s ease-out;
 }
 
 .line-container:hover .line {

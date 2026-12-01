@@ -8,7 +8,7 @@ const FreeCommentApp = lazy(
 );
 const WeatherApp = lazy(() => import("./OtherProjects/WeatherApps/WeatherApp"));
 const MovieApp = lazy(() => import("./OtherProjects/MovieApps/MovieApp"));
-import HomeContainer from "./Components/HomeContainer";
+// import HomeContainer from "./Components/HomeContainer";
 import LoginInfo from "./OtherProjects/FreeComment/Login/LoginInfo";
 import AdminLoginInfo from "./OtherProjects/FreeComment/Login/adminLoginInfo";
 import RegistrationField from "./OtherProjects/FreeComment/Registration/RegistrationField";

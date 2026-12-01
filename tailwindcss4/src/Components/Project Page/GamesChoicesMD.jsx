@@ -1,7 +1,7 @@
 import React from "react";
-import SimonGameCard from "../GameProject/SimonGameCard";
-import DailyWorkoutCard from "../GameProject/DailyWorkoutCard";
-import QuizGameCard from "../GameProject/QuizGameCard";
+import SimonGameCard from "../../GameProject/SimonGameCard";
+import DailyWorkoutCard from "../../GameProject/DailyWorkoutCard";
+import QuizGameCard from "../../GameProject/QuizGameCard";
 
 function GamesChoicesMD({ isMd, showComponent }) {
   return (

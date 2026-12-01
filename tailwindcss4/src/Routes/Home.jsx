@@ -1,20 +1,19 @@
 import React, { useRef, useEffect, useState } from "react";
-import Navbar from "../Components/Navbar";
-import HomeContainer from "../Components/HomeContainer";
+import Navbar from "../Components/Navbar/Navbar.jsx";
+import HomeContainer from "../Components/Home Page/HomeContainer.jsx";
 import { useLocation } from "react-router-dom";
 import MainBgCover from "../Components/MainBgCover";
-import AboutContainer from "../Components/AboutContainer";
+import AboutContainer from "../Components/About Page/AboutContainer";
 import earthGreenBG from "../assets/earthGreenBG.png";
-import Hire from "../Components/Hire";
-import MyServices from "../Components/MyServices";
-import MyExperience from "../Components/MyExperience";
-import SkillsContainer from "../Components/SkillsContainer";
-import MyProjectsNew from "../Components/MyProjectsNew";
-import MyContacts from "../Components/MyContacts";
+import Hire from "../Components/Hire Page/Hire.jsx";
+// import MyServices from "../Components/MyServices";
+import MyExperience from "../Components/Experience Page/MyExperience.jsx";
+import MyProjectsNew from "../Components//Project Page/MyProjectsNew";
+import MyContacts from "../Components/Contact Page/MyContacts.jsx";
 import { motion, MotionConfig } from "framer-motion";
-import NotifContent from "../Components/NotifContent";
-import MiniSiri from "../Components/MiniSiri";
-import Experience2 from "../Components/Experience2";
+// import NotifContent from "../Components/NotifContent";
+import MiniSiri from "../Components/MiniSiri/MiniSiri.jsx";
+import Experience2 from "../Components/Experience Page/Experience2.jsx";
 import MyService from "../Components/My Service Page/MyService";
 import MySkills from "../Components/Skills Page/MySkills";
 
@@ -243,7 +242,7 @@ const Home = () => {
           </MotionConfig>
         </motion.div>
         <motion.div
-          className="relative h-[150vh] flex flex-col justify-center items-center snap-start w-full bg-[#090909]
+          className="relative h-[140vh] flex flex-col justify-center items-center snap-start w-full bg-[#090909] pt-20
           max-sm:h-auto"
           onViewportEnter={() => setActivePage(5)}
           viewport={{ root: scrollContainerRef, amount: 0.5 }}

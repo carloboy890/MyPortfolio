@@ -1,22 +1,21 @@
 import "./HomeContainer.css";
 import React, { useEffect } from "react";
-import "./AboutContainer.css";
 import { useState } from "react";
 import HomeContainerCardDesc from "./HomeContainerCardDesc";
 import HomeContainerDesc from "./HomeContainerDesc";
-import Navbar from "./Navbar";
-import profileHomePic from "../assets/profileHomePic.svg";
-import reactJSLogoBox from "../assets/LogoBox/reactJSLogoBox.svg";
-import jsLogoBox from "../assets/LogoBox/jsLogoBox.svg";
-import nodeJSLogoBox from "../assets/LogoBox/nodeJSLogoBox.svg";
-import vsCodeLogoBox from "../assets/LogoBox/vsCodeLogoBox.svg";
-import mongoDBLogoBox from "../assets/LogoBox/mongoDBLogoBox.svg";
-import ContactSMDesc from "./ContactSMDesc";
-import ContactSM from "./ContactSM";
+// import Navbar from "./Navbar";
+import profileHomePic from "../../assets/profileHomePic.svg";
+import reactJSLogoBox from "../../assets/LogoBox/reactJSLogoBox.svg";
+import jsLogoBox from "../../assets/LogoBox/jsLogoBox.svg";
+import nodeJSLogoBox from "../../assets/LogoBox/nodeJSLogoBox.svg";
+import vsCodeLogoBox from "../../assets/LogoBox/vsCodeLogoBox.svg";
+import mongoDBLogoBox from "../../assets/LogoBox/mongoDBLogoBox.svg";
+import ContactSMDesc from "../Contact Page/ContactSMDesc";
+import ContactSM from "../Contact Page/ContactSM";
 import { motion } from "framer-motion";
-import NotifContent from "./NotifContent";
-import beatSquareAnimation from "../assets/beatSquareAnimation.gif";
-import { onBtnEnter } from "./aiAssistant/aiUtils/onBtnEnter";
+import NotifContent from "../Navbar/NotifContent";
+import beatSquareAnimation from "../../assets/beatSquareAnimation.gif";
+import { onBtnEnter } from "../aiAssistant/aiUtils/onBtnEnter";
 
 const HomeContainer = ({
   hireRef,

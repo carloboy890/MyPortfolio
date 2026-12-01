@@ -1,7 +1,7 @@
-import facebookLogo from "../assets/facebookLogo.png";
-import instagramLogo from "../assets/instagramLogo.png";
-import twitterLogo from "../assets/twitterLogo.png";
-import linkedInLogo from "../assets/linkedInLogo.png";
+import facebookLogo from "../../assets/facebookLogo.png";
+import instagramLogo from "../../assets/instagramLogo.png";
+import twitterLogo from "../../assets/twitterLogo.png";
+import linkedInLogo from "../../assets/linkedInLogo.png";
 
 const ContactSMDesc = [
   {

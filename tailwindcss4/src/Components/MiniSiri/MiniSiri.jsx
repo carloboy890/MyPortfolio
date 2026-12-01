@@ -3,12 +3,12 @@ import styles from "./MiniSiri.module.css";
 import { motion, MotionConfig } from "framer-motion";
 import AiBot from "./AiBot";
 import AiMessageBubble from "./AiMessageBubble";
-import { messageAutomation } from "./aiAssistant/aiUtils/messageAutomationFunc";
+import { messageAutomation } from "../aiAssistant/aiUtils/messageAutomationFunc";
 import {
   scheduleTimer,
   cancelTimer,
   clearAllTimers,
-} from "./aiAssistant/aiUtils/clearTimers";
+} from "../aiAssistant/aiUtils/clearTimers";
 
 function MiniSiri({
   homeRef,
@@ -134,7 +134,10 @@ function MiniSiri({
   }, [activePage, openMess, automationEnabled, botClickCount]);
 
   return (
-    <div className="relative h-full w-full flex right-2">
+    <div
+      className="relative h-full w-full flex right-2
+    max-xl:scale-90 max-xl:-right-4"
+    >
       {openAiBubble && (
         <div className="absolute w-3/4 h-full top-3">
           <AiMessageBubble resultMess={resultMess} />

@@ -1,6 +1,6 @@
-import locationLogo from "../assets/locationLogo.png";
-import phoneLogo from "../assets/phoneLogo.png";
-import emailLogo from "../assets/emailLogo.png";
+import locationLogo from "../../assets/locationLogo.png";
+import phoneLogo from "../../assets/phoneLogo.png";
+import emailLogo from "../../assets/emailLogo.png";
 
 const ContactDesc = [
   {

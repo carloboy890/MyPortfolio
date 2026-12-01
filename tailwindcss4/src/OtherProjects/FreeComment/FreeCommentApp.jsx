@@ -1,12 +1,9 @@
 import React, { useState, useEffect, createContext } from "react";
-import BackButtonAnimation from "../../Components/BackButtonAnimation";
 import FreeCommentBG from "./FreeCommentBG";
 import chatConvoLogo from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/chatConvoLogo.svg";
 import CommentInfoField from "./CommentInfoField";
 import UserFormInfo from "./UserFormInfo";
 import ChatField from "./ChatField";
-import AskMeChatField from "./AskMeChatField";
-import CommunityChatField from "./CommunityChatField";
 import PickGender from "./PickGender";
 
 export const UsernameContext = createContext();
