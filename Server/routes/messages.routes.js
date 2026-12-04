@@ -4,7 +4,7 @@ import { matchUser } from "../middleware/messages.middleware.js";
 export default function messagesRoutes(db) {
   const router = express.Router();
 
-  router.post("/AskMe-Messages", matchUser, async (req, res) => {
+  router.post("/AskMe-Messages", matchUser(db), async (req, res) => {
     const { chatText, passedUsername, passedAdminUsername, selectedUser } =
       req.body;
 

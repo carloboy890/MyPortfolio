@@ -16,7 +16,7 @@ export default function authRoutes(db) {
   router.post(
     "/reg-username",
     checkUsername,
-    checkUserExists,
+    checkUserExists(db),
     async (req, res) => {
       const { username } = req.body;
 
@@ -64,8 +64,8 @@ export default function authRoutes(db) {
   router.post(
     "/userLogin",
     checkUsername,
-    checkLoginUserExist,
-    userToMessage,
+    checkLoginUserExist(db),
+    userToMessage(db),
     async (req, res) => {
       const { username } = req.body;
 
@@ -95,7 +95,7 @@ export default function authRoutes(db) {
     "/adminLogin",
     checkAdminUsername,
     checkPass,
-    checkLoginAdminExist,
+    checkLoginAdminExist(db),
     async (req, res) => {
       const { adminUsername, adminPassword } = req.body;
 

@@ -1,6 +1,6 @@
 //Registration Field
 
-export function checkUsername(req, res, next) {
+export async function checkUsername(req, res, next) {
   const { username } = req.body;
 
   if (!username || username.trim() === "") {
@@ -14,73 +14,81 @@ export function checkUsername(req, res, next) {
   next();
 }
 
-export async function checkUserExists(req, res, next) {
-  const { username } = req.body;
+export function checkUserExists(db) {
+  return async (req, res, next) => {
+    const { username } = req.body;
 
-  try {
-    const isAdmin = username === "admin8080";
+    try {
+      const isAdmin = username === "admin8080";
 
-    req.existingUser = await db.collection("users").findOne({ username });
+      req.existingUser = await db.collection("users").findOne({ username });
 
-    req.isAdmin = isAdmin;
-    next();
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
+      req.isAdmin = isAdmin;
+      next();
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Server error" });
+    }
+  };
 }
 
 //Login Field USER
 
-export async function checkLoginUserExist(req, res, next) {
-  const { username } = req.body;
+export function checkLoginUserExist(db) {
+  console.log("CHECK LOGIN FACTORY VERSION 2");
+  console.log("DB PARAMETER:", typeof db);
+  return async (req, res, next) => {
+    const { username } = req.body;
 
-  try {
-    const existingUser = await db.collection("users").findOne({ username });
+    try {
+      const existingUser = await db.collection("users").findOne({ username });
 
-    if (!existingUser) {
-      return res.json({
-        success: false,
-        code: "NO_USER_FOUND",
-        message: "User does not exist",
-      });
+      if (!existingUser) {
+        return res.json({
+          success: false,
+          code: "NO_USER_FOUND",
+          message: "User does not exist",
+        });
+      }
+
+      req.existingUser = existingUser;
+      next();
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Server error" });
     }
-
-    req.existingUser = existingUser;
-    next();
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
+  };
 }
 
-export async function userToMessage(req, res, next) {
-  const { username, adminUsername } = req.body;
+export function userToMessage(db) {
+  return async (req, res, next) => {
+    const { username, adminUsername } = req.body;
 
-  try {
-    const existingMessUser = await db
-      .collection("AskMe-Messages")
-      .find({ username: username });
-    if (!existingMessUser) {
-      await db.collection("AskMe-Messages").insertOne({ username });
-    }
-    if (adminUsername === "admin8080") {
-      await db.collection("AskMe-Messages").insertOne({ adminUsername });
+    try {
+      const existingMessUser = await db
+        .collection("AskMe-Messages")
+        .find({ username: username });
       if (!existingMessUser) {
+        await db.collection("AskMe-Messages").insertOne({ username });
       }
-    }
+      if (adminUsername === "admin8080") {
+        await db.collection("AskMe-Messages").insertOne({ adminUsername });
+        if (!existingMessUser) {
+        }
+      }
 
-    req.existingMessUser = existingMessUser;
-    next();
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error" });
-  }
+      req.existingMessUser = existingMessUser;
+      next();
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error" });
+    }
+  };
 }
 
 //Login Field admin
 
-export function checkAdminUsername(req, res, next) {
+export async function checkAdminUsername(req, res, next) {
   const { adminUsername } = req.body;
 
   if (!adminUsername || adminUsername.trim() === "") {
@@ -94,30 +102,34 @@ export function checkAdminUsername(req, res, next) {
   next();
 }
 
-export async function checkLoginAdminExist(req, res, next) {
-  const { adminUsername } = req.body;
-  try {
-    const existingAdmin = await db
-      .collection("admin")
-      .findOne({ adminUsername });
+export function checkLoginAdminExist(db) {
+  console.log("Factory received db:", !!db);
+  return async (req, res, next) => {
+    console.log("Middleware received db:", !!db);
+    const { adminUsername } = req.body;
+    try {
+      const existingAdmin = await db
+        .collection("admin")
+        .findOne({ adminUsername });
 
-    if (!existingAdmin) {
-      return res.json({
-        success: false,
-        code: "NO_ADMIN_FOUND",
-        message: "Admin does not exist",
-      });
+      if (!existingAdmin) {
+        return res.json({
+          success: false,
+          code: "NO_ADMIN_FOUND",
+          message: "Admin does not exist",
+        });
+      }
+
+      req.existingAdmin = existingAdmin;
+      next();
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Server error" });
     }
-
-    req.existingAdmin = existingAdmin;
-    next();
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
+  };
 }
 
-export function checkPass(req, res, next) {
+export async function checkPass(req, res, next) {
   const { adminPassword } = req.body;
 
   if (!adminPassword || adminPassword.trim() === "") {
