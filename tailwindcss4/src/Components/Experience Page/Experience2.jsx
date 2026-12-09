@@ -1,7 +1,7 @@
 import React from "react";
 import MyExperienceCard from "./MyExperienceCard";
 import MyExperienceCardDesc from "./MyExperienceCardDesc";
-import { motion, MotionConfig } from "framer-motion";
+import { easeInOut, motion, MotionConfig } from "framer-motion";
 
 function Experience2({ isMd, setCerts }) {
   const animate = {
@@ -37,7 +37,7 @@ function Experience2({ isMd, setCerts }) {
           variants={animate}
           initial={{ opacity: 0, x: isMd ? -100 : 100 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 1, ease: easeInOut }}
           viewport={{ once: false, amount: 0.5 }}
           onClick={() => setCerts("Certificate2")}
         >

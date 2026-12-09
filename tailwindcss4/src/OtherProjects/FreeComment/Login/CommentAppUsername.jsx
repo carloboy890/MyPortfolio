@@ -12,22 +12,9 @@ function CommentAppUsername({
   loginCodeErrorMess,
 }) {
   return (
-    <div
-      className=" h-30 flex flex-col text-center 
-    max-xl:h-26
-    max-lg:h-23
-    max-sm:h-20 max-sm:items-center"
-    >
-      <div className="flex flex-col justify-between h-full">
-        <p
-          className="text-3xl font-Coiny font-bold 
-        max-xl:text-2xl 
-        max-lg:text-xl
-        max-sm:text-lg"
-        >
-          Type Your Username :
-        </p>
-        <p className=" text-center text-red-700 max-sm:text-[0.6rem]">
+    <div className="h-full w-full flex text-center justify-center items-center flex-col-reverse">
+      <div className="flex h-full w-[70%]">
+        <p className=" text-red-700 text-[0.7rem] max-sm:text-[0.6rem] pt-1">
           {switchField === "Register" &&
             (errorMessSwitch ? regSuccess : regCodeErrorMess)}
           {switchField === "Login" &&
@@ -37,7 +24,8 @@ function CommentAppUsername({
       <input
         type="text"
         value={username}
-        className={`${styles.input} h-10 
+        placeholder="Username"
+        className={`${styles.input} h-10 !w-[60%]
         max-sm:h-6 max-sm:!w-[80%]`}
         onChange={(e) => {
           setUsername(e.target.value);

@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import CommentAppUsername from "./CommentAppUsername";
 import CommentAdminInputField from "./CommentAdminInputField";
 import LoggingInComponent from "./LoggingInComponent";
+import RedirectingComponent from "../RedirectingComponent";
+import styles from "../FreeCommentApp.module.css";
 
 function AdminLoginInfo({
   setHideInfoField,
@@ -10,13 +12,17 @@ function AdminLoginInfo({
   setPassedAdminUsername,
   setHideBackButton,
   hideBackButton,
+  setSwitchField,
+  status,
+  setStatus,
+  hideRegLog,
+  setHideRegLog,
 }) {
   const [adminUsername, setAdminUsername] = useState("");
   const [adminPassword, setAdminPassword] = useState("");
   const [errorMessSwitch, setErrorMessSwitch] = useState(null);
   const [adminLoginCodeErrorMess, setAdminLoginCodeErrorMess] = useState("");
   const [hideButton, setHideButton] = useState(true);
-  const [status, setStatus] = useState("idle");
   const [adminlogSuccess, setLogSuccess] = useState("");
 
   const step = "loginAdmin";
@@ -31,14 +37,16 @@ function AdminLoginInfo({
     }, 2000);
 
     setTimeout(() => {
+      setHideRegLog(false);
       setStatus("loggingIn");
       setHideButton(false);
     }, 3000);
 
     setTimeout(() => {
       setStatus("done");
-      setHideInfoField(false);
-      setHideUserInfo(false);
+      setSwitchField("AdminLoggedIn");
+      // setHideInfoField(false);
+      // setHideUserInfo(false);
     }, 8000);
   }
 
@@ -82,7 +90,7 @@ function AdminLoginInfo({
         }
 
         if (data.code === "ADMIN_LOGGED_IN") {
-          setHideBackButton(false);
+          // setHideBackButton(false);
           localStorage.setItem(
             "admin",
             JSON.stringify({
@@ -102,82 +110,83 @@ function AdminLoginInfo({
 
   return (
     <>
-      <div className="absolute w-full h-full flex items-center">
-        <div
-          className="h-[90%] w-full relative z-10 flex flex-col items-center
-      max-xl:h-full
-      max-md:max-md:h-full max-md:justify-center"
-        >
-          {/* {hideBackButton && (
-          <div className="z-21 absolute left-10 top-8">
-            <img
-              onClick={() => setHideInfoField(true)}
-              src={backButton}
-              alt="Back Button"
-              className="h-15 w-15 cursor-pointer transition duration-150 hover:scale-110"
-            />
-          </div>
-        )} */}
-          <form
-            onSubmit={handleSubmit}
-            className="absolute flex flex-col items-center mb-2
-            max-xl:scale-90
-            max-md:scale-130"
-          >
-            {step === "loginAdmin" &&
+      <div className=" w-full h-full flex justify-center items-center max-sm:items-center">
+        {hideRegLog && (
+          <div className="h-[80%] w-[85%] relative z-10 gap-3 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10">
+            <div className="flex h-[40%] w-full flex-col gap-4 items-center">
+              <div className="w-full h-[90%] text-center space-y-2">
+                <p className="text-[3.2rem] font-bold font-Coiny leading-11">
+                  Chat<span className="text-green-600">Connect</span>
+                </p>
+                <p className="text-[1rem] leading-5 font-medium text-gray-600">
+                  Connect, Chat & Make New Friends!
+                </p>
+              </div>
+              <div className="w-[80%] border-1 border-gray-400/35 h-0.5"></div>
+              <div className="w-full h-[90%] text-center">
+                <p className="text-[2.5rem] font-bold font-Coiny leading-11">
+                  Welcome!
+                </p>
+                <p className="text-[1rem] leading-5 font-medium text-gray-600">
+                  Login to continue chatting
+                </p>
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col items-center w-full h-[41%]
+  "
+            >
+              {/* {step === "loginAdmin" &&
               (status === "loggingIn" ? (
                 <LoggingInComponent />
-              ) : (
-                <>
-                  <CommentAdminInputField
-                    adminUsername={adminUsername}
-                    setAdminUsername={setAdminUsername}
-                    adminLogSuccess={adminlogSuccess}
-                    errorMessSwitch={errorMessSwitch}
-                    adminLoginCodeErrorMess={adminLoginCodeErrorMess}
-                    switchField={switchField}
-                    adminPassword={adminPassword}
-                    setAdminPassword={setAdminPassword}
-                  />
-                </>
-              ))}
-            {hideButton && (
-              <div className="space-x-2">
-                <button
-                  onClick={setHideInfoField}
-                  disabled={status === "loading"}
-                  type="button"
-                  className={`inline-flex w-20 justify-center items-center gap-2 rounded border px-4 py-2 font-semibold h-8
-                  max-xl:h-6 max-xl:w-16 
-                  max-md:text-[0.7rem]
-                  max-xl:text-sm
+              ) : ( */}
+              <>
+                <CommentAdminInputField
+                  adminUsername={adminUsername}
+                  setAdminUsername={setAdminUsername}
+                  adminLogSuccess={adminlogSuccess}
+                  errorMessSwitch={errorMessSwitch}
+                  adminLoginCodeErrorMess={adminLoginCodeErrorMess}
+                  switchField={switchField}
+                  adminPassword={adminPassword}
+                  setAdminPassword={setAdminPassword}
+                />
+              </>
+              {hideButton && (
+                <div className="space-x-2 flex justify-center items-center h-full w-[50%]">
+                  <button
+                    onClick={() => setSwitchField("")}
+                    disabled={status === "loading"}
+                    type="button"
+                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
              ? "bg-gray-300 cursor-wait opacity-70"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
-                >
-                  Back
-                </button>
-                <button
-                  disabled={status === "loading"}
-                  type="submit"
-                  className={`inline-flex w-20 justify-center items-center gap-2 rounded border px-4 py-2 font-semibold h-8
-                  max-xl:h-6 max-xl:w-16
-                  max-md:text-[0.7rem]
-                  max-xl:text-sm
+                  >
+                    Back
+                  </button>
+                  <button
+                    disabled={status === "loading"}
+                    type="submit"
+                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
              ? "bg-gray-300 cursor-wait opacity-70"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
-                >
-                  Enter
-                </button>
-              </div>
-            )}
-          </form>
-        </div>
+                  >
+                    Enter
+                  </button>
+                </div>
+              )}
+            </form>
+          </div>
+        )}
+        {status === "loggingIn" && <RedirectingComponent />}
       </div>
     </>
   );

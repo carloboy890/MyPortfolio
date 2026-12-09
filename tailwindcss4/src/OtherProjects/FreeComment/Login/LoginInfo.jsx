@@ -3,6 +3,8 @@ import CommentAppUsername from "./CommentAppUsername";
 import CommentAppPassword from "./CommentAdminInputField";
 import LoggingInComponent from "./LoggingInComponent";
 import ChatField from "../ChatField";
+import styles from "../FreeCommentApp.module.css";
+import RedirectingComponent from "../RedirectingComponent";
 
 function LoginInfo({
   setHideInfoField,
@@ -13,12 +15,16 @@ function LoginInfo({
   setCheckingGender,
   setHideBackButton,
   hideBackButton,
+  setSwitchField,
+  hideRegLog,
+  setHideRegLog,
+  status,
+  setStatus,
 }) {
   const [username, setUsername] = useState("");
   const [errorMessSwitch, setErrorMessSwitch] = useState(null);
   const [loginCodeErrorMess, setLoginCodeErrorMess] = useState("");
   const [hideButton, setHideButton] = useState(true);
-  const [status, setStatus] = useState("idle");
   const [logSuccess, setLogSuccess] = useState("");
 
   const step = "loginUser";
@@ -34,14 +40,16 @@ function LoginInfo({
     }, 2000);
 
     setTimeout(() => {
+      setHideRegLog(false);
       setStatus("loggingIn");
       setHideButton(false);
     }, 3000);
 
     setTimeout(() => {
       setStatus("done");
-      setHideInfoField(false);
-      setHideUserInfo(false);
+      setSwitchField("LoggedIn");
+      // setHideInfoField(false);
+      // setHideUserInfo(false);
     }, 8000);
   }
 
@@ -82,7 +90,7 @@ function LoginInfo({
         }
 
         if (data.code === "USER_LOGGED_IN") {
-          setHideBackButton(false);
+          // setHideBackButton(false);
           localStorage.setItem(
             "user",
             JSON.stringify({
@@ -102,73 +110,83 @@ function LoginInfo({
 
   return (
     <>
+      {" "}
       <div
-        className="absolute w-full h-full flex
-      max-sm:items-center"
+        className=" w-full h-full flex justify-center items-center
+      max-sm:items-center border-1"
       >
-        <div
-          className="h-[80%] w-full relative z-10 flex flex-col items-center justify-center 
-      max-xl:h-60
-      max-lg:h-60 max-lg:w-full
-      max-md:h-full"
-        >
-          <form
-            onSubmit={handleSubmit}
-            className="absolute flex flex-col space-y-4 items-center
-          max-sm:space-y-2 max-md:scale-130"
-          >
-            {step === "loginUser" &&
+        {hideRegLog && (
+          <div className="h-[80%] w-[85%] relative z-10 gap-3 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10">
+            <div className="flex h-[40%] w-full flex-col gap-4 items-center">
+              <div className="w-full h-[90%] text-center space-y-2">
+                <p className="text-[3.2rem] font-bold font-Coiny leading-11">
+                  Chat<span className="text-green-600">Connect</span>
+                </p>
+                <p className="text-[1rem] leading-5 font-medium text-gray-600">
+                  Connect, Chat & Make New Friends!
+                </p>
+              </div>
+              <div className="w-[80%] border-1 border-gray-400/35 h-0.5"></div>
+              <div className="w-full h-[90%] text-center">
+                <p className="text-[2.5rem] font-bold font-Coiny leading-11">
+                  Welcome!
+                </p>
+                <p className="text-[1rem] leading-5 font-medium text-gray-600">
+                  Login to continue chatting
+                </p>
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col items-center w-full h-[23%]"
+            >
+              {/* {step === "loginUser" &&
               (status === "loggingIn" ? (
                 <LoggingInComponent />
-              ) : (
-                <CommentAppUsername
-                  username={username}
-                  setUsername={setUsername}
-                  logSuccess={logSuccess}
-                  errorMessSwitch={errorMessSwitch}
-                  loginCodeErrorMess={loginCodeErrorMess}
-                  switchField={switchField}
-                />
-              ))}
-            {hideButton && (
-              <div className="space-x-2">
-                <button
-                  onClick={setHideInfoField}
-                  disabled={status === "loading"}
-                  type="button"
-                  className={`inline-flex w-24 justify-center items-center gap-2 rounded border px-4 py-2 font-semibold 
-                  max-xl:h-10
-                  max-lg:h-8 max-lg:w-15
-                  max-md:w-16 max-md:h-6 max-md:text-[0.7rem]
-                  max-sm:h-6 max-sm:w-12 max-sm:text-[0.6rem]
+              ) : ( */}
+              <CommentAppUsername
+                username={username}
+                setUsername={setUsername}
+                logSuccess={logSuccess}
+                errorMessSwitch={errorMessSwitch}
+                loginCodeErrorMess={loginCodeErrorMess}
+                switchField={switchField}
+              />
+              {/* ))} */}
+              {hideButton && (
+                <div className="space-x-2 flex justify-center items-center h-full w-[50%]">
+                  <button
+                    disabled={status === "loading"}
+                    type="button"
+                    onClick={() => setSwitchField("")}
+                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
              ? "bg-gray-300 cursor-wait opacity-70"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
-                >
-                  Back
-                </button>
-                <button
-                  disabled={status === "loading"}
-                  type="submit"
-                  className={`inline-flex w-24 justify-center items-center gap-2 rounded border px-4 py-2 font-semibold 
-                  max-xl:h-10
-                  max-lg:h-8 max-lg:w-15
-                  max-md:w-16 max-md:h-6 max-md:text-[0.7rem]
-                  max-sm:h-6 max-sm:w-12 max-sm:text-[0.6rem]
+                  >
+                    Back
+                  </button>
+                  <button
+                    disabled={status === "loading"}
+                    type="submit"
+                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
              ? "bg-gray-300 cursor-wait opacity-70"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
-                >
-                  Enter
-                </button>
-              </div>
-            )}
-          </form>
-        </div>
+                  >
+                    Enter
+                  </button>
+                </div>
+              )}
+            </form>
+          </div>
+        )}
+        {status === "loggingIn" && <RedirectingComponent />}
       </div>
     </>
   );

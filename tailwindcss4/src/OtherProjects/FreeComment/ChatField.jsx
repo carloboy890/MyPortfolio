@@ -10,6 +10,10 @@ import axios from "axios";
 import AdminChatUsers from "./AdminChatUsers";
 import PickGender from "./PickGender";
 import { useCallback } from "react";
+import ChatHeader from "./ChatHeader";
+import ChatForm from "./ChatForm";
+import UserChatField from "./UserChatField";
+import AdminChatField from "./AdminChatField";
 
 function ChatField() {
   const {
@@ -35,7 +39,6 @@ function ChatField() {
   const [messageSent, setMessageSent] = useState([]);
   const [openChatHead, setOpenChatHead] = useState(false);
   const [passUserInfo, setPassUserInfo] = useState([]);
-  // const [isGender, setIsGender] = useState("");
   const [selectedUser, setSelectedUser] = useState("");
   const [allMessages, setAllMessages] = useState([]);
   const [readCounts, setReadCounts] = useState({});
@@ -43,81 +46,10 @@ function ChatField() {
   const [hasMore, setHasMore] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!chatText.trim()) return;
-
-    const currentMessage = chatText;
-
-    const tempMessage = {
-      _id: `temp-${Date.now()}`,
-      text: currentMessage,
-      username: passedUsername || passedAdminUsername,
-      role: passedAdminUsername ? "admin" : "user",
-      createdAt: new Date().toISOString(),
-    };
-
-    // Show immediately
-    setMessageSent((prev) => {
-      console.log("PREV:", prev);
-      console.log("TEMP:", tempMessage);
-
-      return [...prev, tempMessage];
-    });
-
-    requestAnimationFrame(() => {
-      scrollToBottom();
-    });
-
-    // Clear input immediately
-    setChatText("");
-
-    try {
-      if (switchField === "AskMe") {
-        const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/AskMe-Messages`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              chatText,
-              passedUsername,
-              passedAdminUsername,
-              selectedUser,
-            }),
-          },
-        );
-
-        const data = await response.json();
-        console.log(data.message);
-
-        if (data.code === "MESSAGE_FAIL") {
-          setErrorMess(data.message);
-        }
-
-        if (data.code === "MESSAGE_SENT") {
-          setTimeout(() => {
-            scrollToBottom();
-          }, 100);
-        }
-        // setMessageSucc(data.message);
-
-        // const updatedMessages = await fetchMessages(0);
-
-        // setMessageSent(updatedMessages.data);
-      }
-      setChatText("");
-    } catch (err) {
-      console.error("Error connecting to the server:", err);
-    }
-  };
-
   console.log(chatText);
   console.log(messageSent);
   //FETCH ALL MESSAGES (COUNT)
+  console.log(passUserInfo);
 
   useEffect(() => {
     const fetchAllMessages = async () => {
@@ -364,15 +296,17 @@ function ChatField() {
     selectedUser,
   });
 
+  console.log(switchField);
+
   return (
-    <div className="relative flex justify-center w-full h-full">
+    <div className="relative flex justify-center w-full h-full border-4 border-amber-400">
       <div
         className="absolute right-10 top-3 cursor-pointer font-bold z-11"
         onClick={handleLogOut}
       >
         Log Out
       </div>
-      {toGender ? (
+      {/* {toGender ? (
         <PickGender
           setIsGender={setIsGender}
           setToGender={setToGender}
@@ -380,94 +314,38 @@ function ChatField() {
           setCheckingGender={setCheckingGender}
         />
       ) : (
-        (passedUsername || selectedUser) && (
-          <div
-            className="flex relative justify-center items-center h-full
+        (passedUsername || selectedUser) && ( */}
+      {(switchField === "Registered" || switchField === "LoggedIn") && (
+        <div
+          className="flex relative justify-center items-center h-full
            max-lg:w-[clamp(300px,20vw,500px )]
-          max-md:w-full"
-          >
-            <img
-              src={chatField}
-              alt="Chat Field"
-              className="h-full 
-            w-full max-xl:w-[85%] max-lg:w-[85%] max-lg:aspect-square max-md:hidden"
-            />
-            <div
-              className="absolute flex flex-col w-full h-[90%] justify-end p-8 z-2 mb-3 space-y-3
-              max-xl:p-15 max-xl:pb-28 max-xl:space-y-1
-              max-lg:max-h-[70%] max-lg:pb-25
-              max-md:max-h-full max-md:p-0 max-md:h-[95%] max-md:space-y-5 max-md:items-start
-            
-            "
-            >
-              {showEmojis ? (
-                <div
-                  className=" relative w-full h-[20%] pt-3 flex justify-center mb-8
-                  max-xl:pt-8 max-xl:mb-14
-                  max-lg:pt-3 max-lg:mb-6
-                  max-md:h-[5%]"
-                >
-                  <div
-                    className="absolute z-2 flex w-[50%] max-lg:h-[60%]
-                max-md:hidden"
-                  >
-                    <EmojiComponent setChatText={setChatText} />
-                  </div>
-                </div>
-              ) : null}
-
-              <InnerChatBox
-                errorMess={errorMess}
-                messageSucc={messageSucc}
-                messageSent={messageSent}
-                chatEndRef={chatEndRef}
-                passedUsername={passedUsername}
-                passedAdminUsername={passedAdminUsername}
-                passUserInfo={passUserInfo}
-                switchField={switchField}
-                loadMore={loadMore}
-                hasMore={hasMore}
-                loadingMore={loadingMore}
-                // handleScroll={handleScroll}
-                isAtBottomRef={isAtBottomRef}
-              />
-
-              <div className="flex h-auto w-full justify-center space-x-2 ">
-                <div onClick={() => setShowEmojis((val) => !val)} className="">
-                  <img
-                    src={happyEmoji}
-                    alt=":)"
-                    className="h-12 w-12 hover:scale-110 cursor-pointer ease-in-out duration-200 
-                    max-lg:h-9 max-lg:w-9
-                    max-md:hidden"
-                  />
-                </div>
-                <form
-                  onSubmit={handleSubmit}
-                  className="flex h-12 justify-between w-[75%] max-lg:h-9.5"
-                >
-                  <input
-                    type="text"
-                    value={chatText}
-                    className={`${styles.input}`}
-                    onChange={(e) => setChatText(e.target.value.slice(0, 150))}
-                  />
-                  <button
-                    type="submit"
-                    style={{
-                      boxShadow:
-                        "inset 0 2px 4px 0 rgb(2 6 23 / 0.3), inset 0 -2px 4px 0 rgb(203 213 225)",
-                    }}
-                    className="inline-flex w-18 cursor-pointer items-center gap-1 rounded border border-slate-300 bg-gradient-to-b from-slate-50 to-slate-200 px-4 py-2 font-semibold hover:opacity-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-slate-300 focus-visible:ring-offset-2 active:opacity-100"
-                  >
-                    Enter
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        )
+          max-lg:w-full max-lg:items-end border-2 w-full border-blue-500"
+        >
+          <UserChatField
+            showEmojis={showEmojis}
+            setChatText={setChatText}
+            errorMess={errorMess}
+            messageSucc={messageSucc}
+            messageSent={messageSent}
+            chatEndRef={chatEndRef}
+            passedUsername={passedUsername}
+            passedAdminUsername={passedAdminUsername}
+            passUserInfo={passUserInfo}
+            switchField={switchField}
+            loadMore={loadMore}
+            hasMore={hasMore}
+            loadingMore={loadingMore}
+            isAtBottomRef={isAtBottomRef}
+            chatText={chatText}
+            setShowEmojis={setShowEmojis}
+            setMessageSent={setMessageSent}
+            selectedUser={selectedUser}
+            setErrorMess={setErrorMess}
+            scrollToBottom={scrollToBottom}
+          />
+        </div>
       )}
+
       {passedAdminUsername && (
         <AdminChatHead
           setOpenChatHead={setOpenChatHead}
@@ -495,6 +373,41 @@ function ChatField() {
 
       {/* 
       {openChatHead && <AdminChatUsers passedUsername={passedUsername} />} */}
+      <div
+        className="flex relative justify-center items-center h-full
+           max-lg:w-[clamp(300px,20vw,500px )]
+          max-lg:w-full max-lg:items-end border-2 w-full border-blue-500"
+      >
+        {switchField === "AdminLoggedIn" && (
+          <AdminChatField
+            allMessages={allMessages}
+            errorMess={errorMess}
+            messageSucc={messageSucc}
+            messageSent={messageSent}
+            chatEndRef={chatEndRef}
+            passedUsername={passedUsername}
+            passedAdminUsername={passedAdminUsername}
+            passUserInfo={passUserInfo}
+            switchField={switchField}
+            loadMore={loadMore}
+            hasMore={hasMore}
+            loadingMore={loadingMore}
+            // handleScroll={handleScroll}
+            isAtBottomRef={isAtBottomRef}
+            chatText={chatText}
+            setShowEmojis={setShowEmojis}
+            setMessageSent={setMessageSent}
+            setChatText={setChatText}
+            selectedUser={selectedUser}
+            setErrorMess={setErrorMess}
+            scrollToBottom={scrollToBottom}
+            setPassUserInfo={setPassUserInfo}
+            setSelectedUser={setSelectedUser}
+            readCounts={readCounts}
+            setReadCounts={setReadCounts}
+          />
+        )}
+      </div>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import CommentInfoField from "./CommentInfoField";
 import UserFormInfo from "./UserFormInfo";
 import ChatField from "./ChatField";
 import PickGender from "./PickGender";
+import FreeCommentAppMain from "./FreeCommentAppMain";
 
 export const UsernameContext = createContext();
 
@@ -35,7 +36,7 @@ function FreeCommentApp() {
 
     const savedUsername = localStorage.getItem("user");
     const savedAdminUsername = localStorage.getItem("admin");
-    const savedSwitchField = localStorage.getItem("switchField");
+    // const savedSwitchField = localStorage.getItem("switchField");
 
     if (savedUsername) {
       const user = JSON.parse(savedUsername);
@@ -49,9 +50,9 @@ function FreeCommentApp() {
       setHideUserInfo(false);
     }
 
-    if (savedSwitchField) {
-      setSwitchField(savedSwitchField);
-    }
+    // if (savedSwitchField) {
+    //   setSwitchField(savedSwitchField);
+    // }
   }, []);
 
   useEffect(() => {
@@ -136,9 +137,11 @@ function FreeCommentApp() {
   return (
     <FreeCommentBG>
       <div className="relative h-full">
-        {hideUserInfo ? (
+        {switchField !== "Registered" &&
+        switchField !== "LoggedIn" &&
+        switchField !== "AdminLoggedIn" ? (
           <div
-            className="absolute w-210 flex flex-col justify-around h-full
+            className="relative w-1/2 flex items-center justify-center h-full
           max-2xl:top-7 
           max-xl:top-22
           max-lg:top-35
@@ -146,7 +149,17 @@ function FreeCommentApp() {
           z
           "
           >
-            <div
+            <FreeCommentAppMain
+              switchField={switchField}
+              setSwitchField={setSwitchField}
+              isGender={isGender}
+              setIsGender={setIsGender}
+              passedUsername={passedUsername}
+              setPassedAdminUsername={setPassedAdminUsername}
+              setPassedUsername={setPassedUsername}
+              setCheckingGender={setCheckingGender}
+            />
+            {/* <div
               className="absolute flex w-150 left-25 
             max-2xl:w-145
             max-xl:w-120 max-xl:left-25 
@@ -177,16 +190,7 @@ function FreeCommentApp() {
                   setOpenUserInfo={setOpenUserInfo}
                 />
               )}
-            </div>
-          </div>
-        ) : toGender ? (
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <PickGender
-              setIsGender={setIsGender}
-              setToGender={setToGender}
-              setCheckingGender={setCheckingGender}
-              passedUsername={passedUsername}
-            />
+            </div> */}
           </div>
         ) : (
           <UsernameContext.Provider

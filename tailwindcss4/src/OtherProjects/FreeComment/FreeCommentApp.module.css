@@ -1,0 +1,63 @@
+.grassGlass {
+  color: #052e16;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 32px;
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  transition: all 300ms ease;
+}
+
+.grassGlass:hover {
+  background: linear-gradient(to bottom right, #a8d875, #78b84b, #559637);
+
+  border-color: #bce49a;
+  color: #052e16;
+}
+
+/*Gender*/
+
+.genderButton:active {
+  transform: scale(0.9);
+}
+
+.maleButton.selectedGender {
+  transform: scale(0.95);
+  background: linear-gradient(to bottom right, #b4def0, #8dc5df, #65a9ce);
+  border-color: #438cb4;
+  box-shadow: inset 0 4px 9px rgba(0, 0, 0, 0.12);
+}
+
+.femaleButton.selectedGender {
+  transform: scale(0.95);
+  background: linear-gradient(to bottom right, #f6cbd5, #e9a7bc, #d98ca8);
+  border-color: #c47191;
+  box-shadow: inset 0 4px 9px rgba(0, 0, 0, 0.12);
+}
+
+/*Scroll animation*/
+
+.grassScrollbar {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+.grassScrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.grassScrollbar::-webkit-scrollbar-track {
+  background: #e3edd8;
+  border-radius: 20px;
+  margin-block: 20px;
+}
+
+.grassScrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #a9d581, #559637);
+  border-radius: 20px;
+}
+
+.grassScrollbar::-webkit-scrollbar-thumb:hover {
+  background: #47832e;
+}

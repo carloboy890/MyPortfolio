@@ -20,15 +20,21 @@ function InnerChatBox({
   console.log("Total messages:", ids.length);
   console.log("Unique messages:", new Set(ids).size);
 
+  console.log(messageSent.map((msg) => msg.text));
+  console.log(switchField);
+
   return (
     <div
-      className="p-3 flex h-[67%] overflow-y-auto z-2 flex-col justify-end
+      className={`p-3 flex overflow-y-auto z-2 flex-col justify-end
+        ${switchField === "AdminLoggedIn" ? "p-5 h-full" : "h-full rounded-none"}
       max-xl:h-[60%] max-xl:w-[97%] hide-scrollbar
-      max-lg:pt-3 max-lg:w-[99%] max-lg:h-[63%]
-      max-md:h-[80%] max-md:w-full "
+      max-lg:pt-3 max-lg:w-full max-lg:h-[90%]
+      max-md:h-[80%] max-md:w-full`}
       ref={chatEndRef}
     >
-      {switchField === "AskMe" && (
+      {(switchField === "Registered" ||
+        switchField === "LoggedIn" ||
+        switchField === "AdminLoggedIn") && (
         <div className="w-full box-border min-h-full flex flex-col">
           {loadingMore && (
             <div className="text-center z-20 text-xl py-2">

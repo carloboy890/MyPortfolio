@@ -13,26 +13,20 @@ function CommentAdminInputField({
 }) {
   return (
     <>
-      <div className="h-48 flex flex-col justify-end">
-        <p className="text-md h-6 text-center text-red-700 max-sm:text-[0.7rem]">
+      <div className="h-full w-full flex text-center justify-center items-center flex-col-reverse">
+        <p className="text-sm text-center text-[0.7rem] text-red-700">
           {errorMessSwitch ? adminLogSuccess : adminLoginCodeErrorMess}
         </p>
-        <div className="flex flex-col items-end">
+        <div className="flex flex-col h-[75%] gap-2">
           <div
-            className="space-y-1 h-18 
+            className="space-y-1 
           max-xl:h-16"
           >
-            <p
-              className="text-sm text-center font-Coiny font-bold 
-            max-xl:text-[0.8rem]"
-            >
-              Admin Username
-            </p>
-
             <input
               type="text"
+              placeholder="Username"
               value={adminUsername}
-              className={`${styles.input} ${switchField === "AdminLogin" ? "h-8 max-xl:h-4" : ""}`}
+              className={`${styles.input} ${switchField === "AdminLogin" ? "h-10 max-xl:h-4" : ""}`}
               onChange={(e) => {
                 setAdminUsername(e.target.value);
               }}
@@ -42,16 +36,11 @@ function CommentAdminInputField({
             className="space-y-1 h-18 
           max-xl:h-16"
           >
-            <p
-              className="text-sm text-center font-Coiny font-bold 
-            max-xl:text-[0.8rem]"
-            >
-              Admin Password
-            </p>
             <input
               type="password"
+              placeholder="Password"
               value={adminPassword}
-              className={`${styles.input} ${switchField === "AdminLogin" ? "h-8 max-xl:h-4" : ""}`}
+              className={`${styles.input} ${switchField === "AdminLogin" ? "h-10 max-xl:h-4" : ""}`}
               onChange={(e) => {
                 setAdminPassword(e.target.value);
               }}

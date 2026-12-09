@@ -69,13 +69,19 @@ function ChatBubble({ isMine, messageSent, firstMess }) {
   }
 
   return (
-    <div className={` flex ${isMine ? "justify-end" : "justify-start"} w-full`}>
+    <div
+      className={` flex ${isMine ? "justify-end pb-3" : "justify-start pb-3"} w-full`}
+    >
       <div
-        className={`flex flex-col mt-2 w-fit max-w-lg border rounded-3xl p-3
+        className={`flex flex-col mt-2 w-fit max-w-lg border rounded-3xl
           max-xl:scale-80 max-xl:-mt-2 
           max-lg:p-3 max-lg:scale-75 max-lg:-mt-4
           
-      ${isMine ? "bg-blue-400 text-white" : "bg-gray-200 text-black"}`}
+      ${
+        isMine
+          ? "self-end max-w-[75%] px-4 py-3 rounded-2xl rounded-br-sm bg-linear-to-br from-[#a8d875] to-[#78b84b] border border-[#91bf69] text-green-950 wrap-break-word"
+          : "self-start max-w-[75%] px-4 py-3 rounded-2xl rounded-bl-sm bg-[#e3edd8] border border-[#d1e2c2] text-green-950 wrap-break-word"
+      } `}
       >
         <div className="flex items-center space-x-1.5 ">
           <span className="text-sm font-semibold">{messageSent.username}</span>
