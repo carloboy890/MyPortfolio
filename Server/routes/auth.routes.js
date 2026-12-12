@@ -8,6 +8,7 @@ import {
   userToMessage,
   checkPass,
   checkLoginAdminExist,
+  checkGender,
 } from "../middleware/auth.middleware.js";
 
 export default function authRoutes(db) {
@@ -17,8 +18,9 @@ export default function authRoutes(db) {
     "/reg-username",
     checkUsername,
     checkUserExists(db),
+    checkGender(),
     async (req, res) => {
-      const { username } = req.body;
+      const { username, gender } = req.body;
 
       try {
         if (req.isAdmin) {
@@ -45,14 +47,14 @@ export default function authRoutes(db) {
           });
         }
 
-        await db.collection("users").insertOne({ username });
+        await db.collection("users").insertOne({ username, gender });
 
         return res.json({
           success: true,
           message: "User created",
           code: "USER_CREATED",
           message1: "Registration Successful",
-          user: { username },
+          user: { username, gender },
         });
       } catch (err) {
         console.error(err);
@@ -78,11 +80,13 @@ export default function authRoutes(db) {
           });
         }
 
+        const gender = req.existingUser.gender;
+
         return res.json({
           success: true,
           code: "USER_LOGGED_IN",
           message: "Logging in..",
-          username: username,
+          user: { username, gender },
         });
       } catch (err) {
         console.error(err);

@@ -65,6 +65,8 @@ export default function userRoutes(db) {
   });
 
   router.get("/reg-username", async (req, res) => {
+    const { username, gender } = req.body;
+
     const users = await db.collection("users").find().toArray();
     res.json(users);
   });

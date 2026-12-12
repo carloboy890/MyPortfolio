@@ -32,11 +32,25 @@ export function checkUserExists(db) {
   };
 }
 
+export function checkGender() {
+  return async (req, res, next) => {
+    const { gender } = req.body;
+
+    if (gender === "") {
+      return res.json({
+        success: false,
+        code: "GENDER_NOT_FOUND",
+        message: "Gender not found",
+      });
+    }
+
+    next();
+  };
+}
+
 //Login Field USER
 
 export function checkLoginUserExist(db) {
-  console.log("CHECK LOGIN FACTORY VERSION 2");
-  console.log("DB PARAMETER:", typeof db);
   return async (req, res, next) => {
     const { username } = req.body;
 
@@ -103,7 +117,6 @@ export async function checkAdminUsername(req, res, next) {
 }
 
 export function checkLoginAdminExist(db) {
-  console.log("Factory received db:", !!db);
   return async (req, res, next) => {
     console.log("Middleware received db:", !!db);
     const { adminUsername } = req.body;

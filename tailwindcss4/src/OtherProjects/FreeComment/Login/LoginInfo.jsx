@@ -54,6 +54,8 @@ function LoginInfo({
 
     setStatus("loading");
 
+    console.log("API URL:", import.meta.env.VITE_API_URL);
+
     try {
       if (step === "loginUser") {
         const response = await fetch(
@@ -103,8 +105,8 @@ function LoginInfo({
           localStorage.setItem(
             "user",
             JSON.stringify({
-              username: data.user.username,
-              gender: data.user.gender,
+              username: data.user?.username,
+              gender: data.user?.gender,
               role: "user",
             }),
           );
@@ -120,6 +122,12 @@ function LoginInfo({
       setStatus("idle");
     } catch (err) {
       console.error("Error connecting to the server:", err);
+
+      setLoginCodeErrorMess("Unable to connect to the server.");
+      setErrorMessSwitch(false);
+
+      isSubmittingRef.current = false;
+      setStatus("idle");
     }
   };
 

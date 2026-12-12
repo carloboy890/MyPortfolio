@@ -1,6 +1,14 @@
 import express from "express";
 import { matchUser } from "../middleware/messages.middleware.js";
 
+function getConversationId(username, adminUsername) {
+  if (!username || !adminUsername) {
+    return null;
+  }
+
+  return [username, adminUsername].sort().join("_");
+}
+
 export default function messagesRoutes(db) {
   const router = express.Router();
 
@@ -8,12 +16,22 @@ export default function messagesRoutes(db) {
     const { chatText, passedUsername, passedAdminUsername, selectedUser } =
       req.body;
 
+    const userGender = await db.collection("users").findOne({
+      username: passedUsername || selectedUser,
+    });
+
+    console.log(userGender?.gender);
+
     try {
       const user = req.matchUser?.username || passedUsername || selectedUser;
       const admin =
         req.matchAdminUser?.adminUsername || passedAdminUsername || "admin8080";
 
       const conversationId = getConversationId(user, admin);
+
+      // console.log(req.matchUser.username + "hee");
+
+      // console.log(req.matchUser?.gender);
 
       if (!conversationId) {
         return res.status(400).json({
@@ -27,11 +45,11 @@ export default function messagesRoutes(db) {
         username: req.matchUser?.username || req.matchAdminUser?.adminUsername,
         role: req.matchUser ? "user" : "admin",
         text: chatText,
-        gender: req.matchUser?.gender || req.matchAdminUser?.gender || null,
+        gender:
+          (req.matchAdminUser?.adminUsername || req.matchUser?.username) &&
+          userGender?.gender,
         createdAt: new Date(),
       });
-
-      console.log(conversationId);
 
       return res.json({ success: true, code: "MESSAGE_SENT" });
     } catch (err) {
@@ -48,6 +66,8 @@ export default function messagesRoutes(db) {
       limit = 20,
       skip = 0,
     } = req.query;
+
+    console.log(selectedUser);
 
     try {
       let filter = {};
