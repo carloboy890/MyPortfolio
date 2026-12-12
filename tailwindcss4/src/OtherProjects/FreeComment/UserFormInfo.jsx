@@ -8,8 +8,10 @@ function UserFormInfo({ setSwitchField, switchField }) {
   console.log(switchField);
   return (
     <div
-      className="w-[80%] h-full flex gap-2
-    max-lg:w-[70%]"
+      className={`w-[80%] h-full flex gap-2 ${switchField === "AskMe" ? "w-[90%]" : "w-[80%]"}
+    max-lg:w-[70%]
+    max-md:w-[50%]
+    max-sm:w-[60%]`}
     >
       <button
         onClick={() => {
@@ -40,8 +42,9 @@ function UserFormInfo({ setSwitchField, switchField }) {
         <span
           className=" text-[1rem] font-bold
         max-2xl:text-[0.9rem] 
-        max-lg:text-[0.7rem]
-        max-md:text-[0.55rem]"
+        max-lg:text-[0.75rem]
+        max-md:text-[0.6rem]
+        max-sm:text-[0.5rem]"
         >
           {switchField === "AskMe"
             ? FreeCommentAppBtns[3]?.text
@@ -76,10 +79,11 @@ function UserFormInfo({ setSwitchField, switchField }) {
           max-md:h-[40%] max-md:w-[20%]"
         />
         <span
-          className=" text-[1rem] font-bold
+          className="text-[1rem] font-bold
         max-2xl:text-[0.9rem] 
-        max-lg:text-[0.7rem]
-        max-md:text-[0.55rem]"
+        max-lg:text-[0.75rem]
+        max-md:text-[0.6rem]
+        max-sm:text-[0.5rem]"
         >
           {switchField === "AskMe"
             ? FreeCommentAppBtns[2]?.text
@@ -103,13 +107,15 @@ function UserFormInfo({ setSwitchField, switchField }) {
             alt={switchField === "AskMe" && FreeCommentAppBtns[4]?.text}
             className="h-6 w-7
             max-lg:h-5 max-lg:w-6
-            max-md:h-[40%] max-md:w-[40%]"
+            max-md:h-[40%] max-md:w-[20%]
+            "
           />
           <span
-            className=" text-[1rem] font-bold
+            className={`font-bold text-[1rem]
           max-2xl:text-[0.9rem] 
-          max-lg:text-[0.7rem]
-          max-md:text-[0.55rem]"
+          max-lg:text-[0.75rem]
+          max-md:text-[0.6rem]
+          max-sm:text-[0.5rem]`}
           >
             {switchField === "AskMe" && FreeCommentAppBtns[4]?.text}
           </span>

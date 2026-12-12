@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import CommentAppUsername from "./CommentAppUsername";
 import CommentAdminInputField from "./CommentAdminInputField";
 import LoggingInComponent from "./LoggingInComponent";
@@ -6,12 +6,8 @@ import RedirectingComponent from "../RedirectingComponent";
 import styles from "../FreeCommentApp.module.css";
 
 function AdminLoginInfo({
-  setHideInfoField,
   switchField,
-  setHideUserInfo,
   setPassedAdminUsername,
-  setHideBackButton,
-  hideBackButton,
   setSwitchField,
   status,
   setStatus,
@@ -24,6 +20,7 @@ function AdminLoginInfo({
   const [adminLoginCodeErrorMess, setAdminLoginCodeErrorMess] = useState("");
   const [hideButton, setHideButton] = useState(true);
   const [adminlogSuccess, setLogSuccess] = useState("");
+  const isSubmittingRef = useRef(false);
 
   const step = "loginAdmin";
 
@@ -67,9 +64,6 @@ function AdminLoginInfo({
         );
 
         const data = await response.json();
-        console.log("Users:", data.data);
-        console.log("Admin:", data.adminData);
-        console.log("Message:", data.message);
 
         if (data.code === "USERNAME_REQUIRED") {
           setAdminLoginCodeErrorMess(data.message);
@@ -101,8 +95,15 @@ function AdminLoginInfo({
           localStorage.removeItem("user");
           handleSuccessFlow(data.message);
           setPassedAdminUsername(data.adminUsername);
+
+          return;
         }
       }
+
+      setAdminLoginCodeErrorMess("Login failed. Please try again.");
+      setErrorMessSwitch(false);
+      isSubmittingRef.current = false;
+      setStatus("idle");
     } catch (err) {
       console.error("Error connecting to the server:", err);
     }
@@ -112,22 +113,44 @@ function AdminLoginInfo({
     <>
       <div className=" w-full h-full flex justify-center items-center max-sm:items-center">
         {hideRegLog && (
-          <div className="h-[80%] w-[85%] relative z-10 gap-3 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10">
-            <div className="flex h-[40%] w-full flex-col gap-4 items-center">
-              <div className="w-full h-[90%] text-center space-y-2">
-                <p className="text-[3.2rem] font-bold font-Coiny leading-11">
+          <div
+            className="h-[80%] w-[85%] relative z-10 gap-3 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10
+              max-2xl:w-[95%]
+          max-xl:h-[75%]"
+          >
+            <div
+              className="flex h-auto w-full flex-col gap-4 items-center
+            max-sm:gap-2"
+            >
+              <div
+                className="w-full h-[90%] text-center space-y-2
+              max-sm:space-y-1"
+              >
+                <p
+                  className="text-[2.8rem] font-bold font-Coiny leading-11
+                max-sm:text-[2rem] max-sm:leading-8"
+                >
                   Chat<span className="text-green-600">Connect</span>
                 </p>
-                <p className="text-[1rem] leading-5 font-medium text-gray-600">
+                <p
+                  className="text-[1rem] leading-5 font-medium text-gray-600
+                max-sm:text-[0.7rem]"
+                >
                   Connect, Chat & Make New Friends!
                 </p>
               </div>
               <div className="w-[80%] border-1 border-gray-400/35 h-0.5"></div>
               <div className="w-full h-[90%] text-center">
-                <p className="text-[2.5rem] font-bold font-Coiny leading-11">
+                <p
+                  className="text-[2.3rem] font-bold font-Coiny leading-11
+                max-sm:text-[2rem]"
+                >
                   Welcome!
                 </p>
-                <p className="text-[1rem] leading-5 font-medium text-gray-600">
+                <p
+                  className="text-[1rem] leading-5 font-medium text-gray-600
+                max-sm:text-[0.7rem]"
+                >
                   Login to continue chatting
                 </p>
               </div>
@@ -135,13 +158,8 @@ function AdminLoginInfo({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col items-center w-full h-[41%]
-  "
+              className="flex flex-col items-center w-full h-[38%]"
             >
-              {/* {step === "loginAdmin" &&
-              (status === "loggingIn" ? (
-                <LoggingInComponent />
-              ) : ( */}
               <>
                 <CommentAdminInputField
                   adminUsername={adminUsername}
@@ -155,31 +173,41 @@ function AdminLoginInfo({
                 />
               </>
               {hideButton && (
-                <div className="space-x-2 flex justify-center items-center h-full w-[50%]">
+                <div
+                  className="space-x-2 flex justify-center items-center h-full w-[50%]
+                max-xl:h-[60%] max-xl:items-start
+                max-sm:h-auto max-sm:items-end"
+                >
                   <button
                     onClick={() => setSwitchField("")}
-                    disabled={status === "loading"}
+                    disabled={status === "loading" || status === "loggingIn"}
                     type="button"
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
+                    max-xl:h-[60%]
+                    max-md:h-[50%] max-md:text-[0.9rem]
+                    max-sm:h-[70%] max-sm:text-[0.7rem] max-sm:flex max-sm:justify-center max-sm:items-center max-sm:p-1
          ${
            status === "loading"
              ? "bg-gray-300 !cursor-wait opacity-70"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
-                    Back
+                    <span>Back</span>
                   </button>
                   <button
-                    disabled={status === "loading"}
+                    disabled={status === "loading" || status === "loggingIn"}
                     type="submit"
-                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
+                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium 
+                    max-xl:h-[60%]
+                    max-md:h-[50%] max-md:text-[0.9rem]
+                    max-sm:h-[70%] max-sm:text-[0.7rem] max-sm:flex max-sm:justify-center max-sm:items-center max-sm:p-1
          ${
            status === "loading"
              ? "bg-gray-300 !cursor-wait opacity-70"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
-                    Enter
+                    <span>Enter</span>
                   </button>
                 </div>
               )}

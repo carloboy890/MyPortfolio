@@ -105,19 +105,19 @@ function FreeCommentApp() {
   return (
     <FreeCommentBG>
       <div
-        className="relative h-full border-2 border-blue-500 
+        className="relative h-full
       max-xl:flex max-xl:justify-center"
       >
         {switchField !== "Registered" &&
         switchField !== "LoggedIn" &&
         switchField !== "AdminLoggedIn" ? (
           <div
-            className="relative w-1/2 flex items-center justify-center h-full
+            className="relative flex items-center justify-center h-full w-[47%]
              max-2xl:border-purple-500
-             max-xl:border-amber-500
-             max-lg:border-green-500 max-lg:w-[55%]
-             max-md:border-red-500
-             max-sm:border-yellow-300
+             max-xl:border-amber-500 max-xl:w-[50%]
+             max-lg:border-green-500 max-lg:w-[60%]
+             max-md:border-red-500 max-md:w-[80%]
+             max-sm:border-yellow-300 max-sm:w-[90%]
           z
           "
           >

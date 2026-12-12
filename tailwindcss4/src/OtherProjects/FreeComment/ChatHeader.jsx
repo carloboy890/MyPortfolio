@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import maleProfile from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/maleProfile.svg";
 import femaleProfile from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/femaleProfile.svg";
+import LogoutBtn from "./LogoutBtn";
 
 function ChatHeader({
   switchField,
@@ -10,6 +11,9 @@ function ChatHeader({
   variant,
   messageSent,
   userRegData,
+  handleLogOut,
+  setStatus,
+  isMd,
 }) {
   console.log(messageSent);
 
@@ -68,7 +72,11 @@ function ChatHeader({
             </div>
           </div>
         </div>
-        <div className="text-5xl"></div>
+        <div className="relative h-full">
+          {isMd && (
+            <LogoutBtn handleLogOut={handleLogOut} setStatus={setStatus} />
+          )}
+        </div>
       </div>
     </div>
   );

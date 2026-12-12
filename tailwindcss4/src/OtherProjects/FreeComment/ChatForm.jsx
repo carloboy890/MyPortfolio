@@ -102,7 +102,7 @@ function ChatForm({
       className={`flex items-center justify-center gap-3 p-4 bg-[#e3edd8]/80 border-green-20
             ${variants[variant]}`}
     >
-      <div onClick={() => setShowEmojis((val) => !val)} className="">
+      {/* <div onClick={() => setShowEmojis((val) => !val)} className="">
         <img
           src={happyEmoji}
           alt=":)"
@@ -110,7 +110,7 @@ function ChatForm({
                         max-lg:hidden
                         max-md:hidden"
         />
-      </div>
+      </div> */}
       <form
         onSubmit={handleSubmit}
         className="flex h-12 justify-between w-[75%] max-lg:h-9.5 space-x-0.5

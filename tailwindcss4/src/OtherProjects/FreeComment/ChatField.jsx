@@ -36,6 +36,23 @@ function ChatField() {
   const [readCounts, setReadCounts] = useState({});
   const [hasMore, setHasMore] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [isMd, setIsMd] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+
+      if (width <= 1) return;
+
+      setIsMd(width < 768);
+    };
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     fetchAllMessages(passedAdminUsername, setAllMessages, setReadCounts);
@@ -134,13 +151,24 @@ function ChatField() {
   // console.log(status);
 
   return (
-    <div className="relative flex justify-center items-center w-full h-full border-2 border-amber-400">
-      <LogoutBtn handleLogOut={handleLogOut} setStatus={setStatus} />
+    <div
+      className="relative flex justify-center items-center w-full h-full
+     max-2xl:border-purple-400
+     max-xl:border-amber-400
+     max-lg:border-green-400
+     max-md:border-red-400
+     max-sm:border-yellow-400"
+    >
+      {!isMd && <LogoutBtn handleLogOut={handleLogOut} setStatus={setStatus} />}
+
       <div>{status === "redirect" && <RedirectingComponent />}</div>
 
       {(switchField === "Registered" || switchField === "LoggedIn") &&
         status !== "redirect" && (
-          <div className="flex relative justify-center items-center h-full w-full">
+          <div
+            className="flex relative justify-center items-center h-full w-full 
+          max-md:items-end"
+          >
             <UserChatField
               showEmojis={showEmojis}
               setChatText={setChatText}
@@ -163,6 +191,9 @@ function ChatField() {
               setErrorMess={setErrorMess}
               scrollToBottom={scrollToBottom}
               userRegData={userRegData}
+              handleLogOut={handleLogOut}
+              setStatus={setStatus}
+              isMd={isMd}
             />
           </div>
         )}
@@ -195,11 +226,7 @@ function ChatField() {
       {/* 
       {openChatHead && <AdminChatUsers passedUsername={passedUsername} />} */}
       {switchField === "AdminLoggedIn" && status !== "redirect" && (
-        <div
-          className="flex relative justify-center items-center h-full
-           max-lg:w-[clamp(300px,20vw,500px )]
-          max-lg:w-full max-lg:items-end w-full"
-        >
+        <div className="flex relative justify-center items-center w-full h-full">
           <AdminChatField
             allMessages={allMessages}
             errorMess={errorMess}
@@ -226,6 +253,7 @@ function ChatField() {
             setSelectedUser={setSelectedUser}
             readCounts={readCounts}
             setReadCounts={setReadCounts}
+            isMd={isMd}
           />
         </div>
       )}

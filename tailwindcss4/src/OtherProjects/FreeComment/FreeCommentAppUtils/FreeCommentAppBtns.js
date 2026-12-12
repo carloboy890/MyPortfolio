@@ -27,7 +27,7 @@ const FreeCommentAppBtns = [
   },
   {
     id: 5,
-    text: "AdminLogin",
+    text: "Admin",
     image: GreenAdmin,
   },
 ];

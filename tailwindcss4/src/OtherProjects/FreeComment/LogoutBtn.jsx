@@ -4,7 +4,7 @@ import styles from "./FreeCommentApp.module.css";
 function LogoutBtn({ handleLogOut, setStatus }) {
   return (
     <button
-      className={`${styles.logoutBtn} absolute top-3 right-3 z-20`}
+      className={`${styles.logoutBtn} absolute top-5 right-3 z-20`}
       onClick={() => {
         setStatus("redirect");
 

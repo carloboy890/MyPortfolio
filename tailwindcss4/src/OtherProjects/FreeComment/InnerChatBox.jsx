@@ -32,14 +32,14 @@ function InnerChatBox({
 
   return (
     <div
-      className={`p-3 flex overflow-y-auto z-2 flex-col justify-end
+      className={`p-3 flex overflow-y-auto z-2 flex-col
         ${variants[variant]}`}
       ref={chatEndRef}
     >
       {(switchField === "Registered" ||
         switchField === "LoggedIn" ||
         switchField === "AdminLoggedIn") && (
-        <div className="w-full box-border min-h-full flex flex-col">
+        <div className="w-full box-border min-h-full flex flex-col shrink-0 justify-end">
           {loadingMore && (
             <div className="text-center z-20 text-xl py-2">
               Opening old messages...

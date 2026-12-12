@@ -5,12 +5,11 @@ function RedirectingComponent() {
   const letters = ["L", "O", "A", "D", "I", "N", "G"];
 
   return (
-    <div className={styles.wrapperGrid}>
+    <div className={`${styles.wrapperGrid} max-md:scale-75`}>
       {letters.map((letter, index) => {
         return (
           <div className={styles.cube} key={index}>
             <div className={`${styles.face} ${styles.faceFront}`}>{letter}</div>
-
             <div className={`${styles.face} ${styles.faceBack}`} />
             <div className={`${styles.face} ${styles.faceRight}`} />
             <div className={`${styles.face} ${styles.faceLeft}`} />

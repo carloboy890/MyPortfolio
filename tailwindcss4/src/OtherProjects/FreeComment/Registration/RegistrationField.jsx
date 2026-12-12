@@ -148,12 +148,27 @@ function RegistrationField({
       max-sm:items-center"
       >
         {hideRegLog && (
-          <div className="h-[80%] space-y-4 w-[85%] relative z-10 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10">
-            <div className="w-full h-[25%] text-center">
-              <p className="text-[2.5rem] font-bold font-Coiny">
+          <div
+            className="h-[80%] space-y-4 w-[95%] relative z-10 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10
+          max-2xl:w-[95%]
+          max-xl:h-[75%]
+          max-sm:space-y-2"
+          >
+            <div
+              className="w-full h-[32%] text-center flex-col flex justify-center space-y-3
+            max-xl:h-[28%]
+            max-sm:h-auto"
+            >
+              <p
+                className="text-[2.8rem] leading-10 font-bold font-Coiny
+              max-sm:text-[2rem] max-sm:leading-8"
+              >
                 Create an <span className="text-green-600">Account</span>
               </p>
-              <p className="text-[1rem] leading-5 font-medium text-gray-600">
+              <p
+                className="text-[1rem] leading-5 font-medium text-gray-600
+              max-sm:text-[0.7rem] max-sm:leading-4.5"
+              >
                 Join our community and start chatting
                 <span className="block">with new friends.</span>
               </p>
@@ -161,7 +176,7 @@ function RegistrationField({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col items-center  w-full h-[40%]"
+              className="flex flex-col items-center w-full h-[40%] border-purple-500"
             >
               <PickGender isGender={isGender} setIsGender={setIsGender} />
               <CommentAppUsername
@@ -174,33 +189,43 @@ function RegistrationField({
               />
 
               {hideButton && (
-                <div className="space-x-2 flex justify-center items-center h-full w-[50%]">
+                <div
+                  className="space-x-2 flex justify-center items-center h-full w-[50%]
+                max-xl:h-[60%] max-xl:items-start
+                max-sm:h-auto max-sm:items-end"
+                >
                   <button
                     // onClick={setHideInfoField}
                     disabled={status === "loading"}
                     onClick={() => setSwitchField("")}
                     type="button"
-                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
+                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium 
+                    max-xl:h-[60%]
+                    max-md:h-[50%] max-md:text-[0.9rem]
+                    max-sm:h-[70%] max-sm:text-[0.7rem] max-sm:flex max-sm:justify-center max-sm:items-center max-sm:p-1
          ${
            status === "loading"
              ? "bg-gray-300 opacity-70 !cursor-wait"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
-                    Back
+                    <span>Back</span>
                   </button>
 
                   <button
                     disabled={status === "loading"}
                     type="submit"
-                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
+                    className={`${styles.grassGlass} h-[70%] w-1/2 font-medium 
+                    max-xl:h-[60%]
+                    max-md:h-[50%] max-md:text-[0.9rem]
+                    max-sm:h-[70%] max-sm:text-[0.7rem] max-sm:flex max-sm:justify-center max-sm:items-center max-sm:p-1
          ${
            status === "loading"
              ? "bg-gray-300 opacity-70 !cursor-wait"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
-                    Enter
+                    <span>Enter</span>
                   </button>
                 </div>
               )}

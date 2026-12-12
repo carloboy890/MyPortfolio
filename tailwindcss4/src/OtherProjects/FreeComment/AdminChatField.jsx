@@ -30,11 +30,18 @@ function AdminChatField({
   readCounts,
   setReadCounts,
   allMessages,
+  isMd,
 }) {
   const [selectedGender, setSelectedGender] = useState("");
 
   return (
-    <div className="bg-linear-to-br from-[#d7edb9] to-[#a9d581] h-[80%] w-[60%] rounded-[50px] border-white/70 border-4 p-10 flex space-x-6">
+    <div
+      className="bg-linear-to-br from-[#d7edb9] to-[#a9d581] h-[80%] w-[60%] rounded-[50px] border-white/70 border-4 p-10 flex space-x-6
+      max-2xl:w-[85%]
+    max-xl:w-[85%]
+    max-lg:w-full max-lg:h-full
+    max-md:p-2 max-lg:rounded-none "
+    >
       <div className=" w-[30%] space-y-2">
         <div className="w-full h-[15%]">
           <input
@@ -56,18 +63,12 @@ function AdminChatField({
             allMessages={allMessages}
             setSelectedGender={setSelectedGender}
           />
-          {/* <div className="flex h-[15%] w-full border-2 pl-3 border-white/70 bg-linear-to-br from-[#d7edb9] to-[#a9d581] rounded-4xl gap-4 items-center">
-            <div className="rounded-full h-15 w-15 bg-green-500"></div>
-            <div className="flex flex-col justify-center">
-              <p className="text-[0.8rem] font-medium">Profile Name</p>
-              <div className="flex max-sm items-center gap-2">
-                <p className="text-[0.7rem]">Message......</p>
-              </div>
-            </div>
-          </div> */}
         </div>
       </div>
-      <div className="w-[63%] h-full rounded-[50px]">
+      <div
+        className="w-[63%] h-full rounded-[50px]
+      max-md:w-[75%]"
+      >
         <div className="h-[17%] rounded-t-[50px]">
           <ChatHeader
             switchField={switchField}
@@ -75,6 +76,7 @@ function AdminChatField({
             selectedGender={selectedGender}
             allMessages={allMessages}
             variant="admin"
+            isMd={isMd}
           />
         </div>
         <div className=" h-[70%] bg-white/70 flex flex-col justify-end">

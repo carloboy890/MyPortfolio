@@ -131,22 +131,44 @@ function LoginInfo({
       max-sm:items-center"
       >
         {hideRegLog && (
-          <div className="h-[80%] w-[85%] relative z-10 gap-3 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10">
-            <div className="flex h-[40%] w-full flex-col gap-4 items-center">
-              <div className="w-full h-[90%] text-center space-y-2">
-                <p className="text-[3.2rem] font-bold font-Coiny leading-11">
+          <div
+            className="h-[80%] w-[95%] relative z-10 gap-3 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10
+           max-2xl:w-[95%]
+          max-xl:h-[75%]"
+          >
+            <div
+              className="flex h-auto w-full flex-col gap-4 items-center
+            max-sm:gap-2"
+            >
+              <div
+                className="w-full h-[90%] text-center space-y-2
+              max-sm:space-y-1"
+              >
+                <p
+                  className="text-[2.8rem] font-bold font-Coiny leading-11
+                max-sm:text-[2rem] max-sm:leading-8"
+                >
                   Chat<span className="text-green-600">Connect</span>
                 </p>
-                <p className="text-[1rem] leading-5 font-medium text-gray-600">
+                <p
+                  className="text-[1rem] leading-5 font-medium text-gray-600
+                max-sm:text-[0.7rem]"
+                >
                   Connect, Chat & Make New Friends!
                 </p>
               </div>
               <div className="w-[80%] border-1 border-gray-400/35 h-0.5"></div>
               <div className="w-full h-[90%] text-center">
-                <p className="text-[2.5rem] font-bold font-Coiny leading-11">
+                <p
+                  className="text-[2.3rem] font-bold font-Coiny leading-11
+                max-sm:text-[2rem]"
+                >
                   Welcome!
                 </p>
-                <p className="text-[1rem] leading-5 font-medium text-gray-600">
+                <p
+                  className="text-[1rem] leading-5 font-medium text-gray-600
+                max-sm:text-[0.7rem]"
+                >
                   Login to continue chatting
                 </p>
               </div>
@@ -154,7 +176,8 @@ function LoginInfo({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col items-center w-full h-[26%]"
+              className="flex flex-col items-center w-full h-[26%] 
+              max-sm:h-auto"
             >
               <CommentAppUsername
                 username={username}
@@ -166,31 +189,41 @@ function LoginInfo({
               />
               {/* ))} */}
               {hideButton && (
-                <div className="space-x-2 flex justify-center items-center h-full w-[50%]">
+                <div
+                  className="space-x-2 flex justify-center items-center h-full w-[50%]
+                  max-xl:h-[60%] max-xl:items-start
+                max-sm:h-auto max-sm:items-end"
+                >
                   <button
-                    disabled={status === "loading"}
+                    disabled={status === "loading" || status === "loggingIn"}
                     type="button"
                     onClick={() => setSwitchField("")}
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
+                    max-xl:h-[60%]
+                    max-md:h-[50%] max-md:text-[0.9rem]
+                    max-sm:h-[70%] max-sm:text-[0.7rem] max-sm:flex max-sm:justify-center max-sm:items-center max-sm:p-1
          ${
            status === "loading"
              ? "bg-gray-300 opacity-70 !cursor-wait"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
-                    Back
+                    <span>Back</span>
                   </button>
                   <button
                     disabled={status === "loading" || status === "loggingIn"}
                     type="submit"
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
+                    max-xl:h-[60%]
+                    max-md:h-[50%] max-md:text-[0.9rem]
+                    max-sm:h-[70%] max-sm:text-[0.7rem] max-sm:flex max-sm:justify-center max-sm:items-center max-sm:p-1
          ${
            status === "loading"
              ? "bg-gray-300 opacity-70 !cursor-wait"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
-                    Enter
+                    <span>Enter</span>
                   </button>
                 </div>
               )}

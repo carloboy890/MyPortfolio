@@ -68,10 +68,6 @@ function ChatBubble({ isMine, messageSent, firstMess, allMessages }) {
     });
   }
 
-  const latestMessage = allMessages?.at(-1);
-
-  const latestText = latestMessage?.text;
-
   return (
     <div
       className={` flex ${isMine ? "justify-end pb-3" : "justify-start pb-3"} w-full`}
@@ -96,7 +92,7 @@ function ChatBubble({ isMine, messageSent, firstMess, allMessages }) {
         </div>
 
         <p className="text-sm py-2.5 break-words whitespace-pre-wrap">
-          {renderTextWithEmoji(messageSent.text || latestMessage?.text)}
+          {renderTextWithEmoji(messageSent?.text ?? "")}
         </p>
       </div>
     </div>

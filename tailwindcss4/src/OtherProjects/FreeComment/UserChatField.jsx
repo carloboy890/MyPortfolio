@@ -25,15 +25,26 @@ function UserChatField({
   setErrorMess,
   scrollToBottom,
   userRegData,
+  handleLogOut,
+  setStatus,
+  isMd,
 }) {
   return (
-    <div className="w-[50%] h-[80%] flex flex-col rounded-3xl overflow-hidden bg-[#f6ffed]/65 backdrop-blur-md border-2 border-white/70">
+    <div
+      className="w-[50%] h-[80%] flex flex-col rounded-3xl overflow-hidden bg-[#f6ffed]/65 backdrop-blur-md border-2 border-white/70
+    max-xl:w-[60%] max-xl:h-[70%]
+    max-lg:h-[60%] max-lg:w-[70%]
+    max-md:w-full max-md:h-full max-md:rounded-none max-md:bg-transparent max-md:backdrop-blur-none"
+    >
       <ChatHeader
         variant="user"
         messageSent={messageSent}
         userRegData={userRegData}
+        handleLogOut={handleLogOut}
+        setStatus={setStatus}
+        isMd={isMd}
       />
-      {showEmojis ? (
+      {/* {showEmojis ? (
         <div
           className=" relative w-full h-[20%] pt-3 flex justify-center mb-8
                   max-xl:pt-8 max-xl:mb-0
@@ -47,7 +58,7 @@ function UserChatField({
             <EmojiComponent setChatText={setChatText} />
           </div>
         </div>
-      ) : null}
+      ) : null} */}
       <InnerChatBox
         errorMess={errorMess}
         messageSucc={messageSucc}
