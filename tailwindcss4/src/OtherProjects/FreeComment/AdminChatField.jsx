@@ -44,9 +44,7 @@ function AdminChatField({
           />
         </div>
         <div
-          className={`h-[84%] min-h-0 flex flex-col rounded-4xl
-    p-3 bg-[#dcf5bb] gap-2 overflow-y-auto
-    ${styles.grassScrollbar}`}
+          className={`h-[84%] min-h-0 flex flex-col rounded-4xl p-3 bg-[#dcf5bb] gap-2 overflow-y-auto ${styles.grassScrollbar}`}
         >
           <ChatAdminUsers
             passedUsername={passedUsername}
@@ -75,6 +73,8 @@ function AdminChatField({
             switchField={switchField}
             selectedUser={selectedUser}
             selectedGender={selectedGender}
+            allMessages={allMessages}
+            variant="admin"
           />
         </div>
         <div className=" h-[70%] bg-white/70 flex flex-col justify-end">
@@ -92,6 +92,8 @@ function AdminChatField({
             loadingMore={loadingMore}
             // handleScroll={handleScroll}
             isAtBottomRef={isAtBottomRef}
+            variant="admin"
+            allMessages={allMessages}
           />
         </div>
         <div className="h-[13%] rounded-b-[50px] flex flex-col justify-center ">
@@ -106,10 +108,11 @@ function AdminChatField({
             selectedUser={selectedUser}
             setErrorMess={setErrorMess}
             scrollToBottom={scrollToBottom}
+            variant="admin"
           />
         </div>
       </div>
-      <div>d</div>
+      <div></div>
     </div>
   );
 }

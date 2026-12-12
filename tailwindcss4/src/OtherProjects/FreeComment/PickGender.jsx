@@ -1,34 +1,8 @@
-import React, { useState } from "react";
-import maleProfile from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/maleProfile.svg";
-import femaleProfile from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/femaleProfile.svg";
+import React from "react";
+
 import styles from "./FreeCommentApp.module.css";
 
-function PickGender({
-  // setToGender,
-  setIsGender,
-  passedUsername,
-  setCheckingGender,
-  isGender,
-}) {
-  // const handleGenderSelect = async (gender) => {
-  //   setIsGender(gender);
-  //   // setToGender(false);
-  //   setCheckingGender(false);
-
-  //   await fetch(`${import.meta.env.VITE_API_URL}/set-gender`, {
-  //     method: "POST",
-  //     headers: {
-  //       "Content-Type": "application/json",
-  //     },
-  //     body: JSON.stringify({
-  //       username: passedUsername,
-  //       gender,
-  //     }),
-  //   });
-  // };
-
-  // console.log(isGender);
-
+function PickGender({ setIsGender, isGender }) {
   return (
     <div className="z-20 h-[35%] w-full flex justify-center">
       <div className="h-[70%] w-[50%] flex space-x-2">

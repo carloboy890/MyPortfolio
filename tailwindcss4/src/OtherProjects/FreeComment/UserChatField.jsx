@@ -24,10 +24,15 @@ function UserChatField({
   selectedUser,
   setErrorMess,
   scrollToBottom,
+  userRegData,
 }) {
   return (
     <div className="w-[50%] h-[80%] flex flex-col rounded-3xl overflow-hidden bg-[#f6ffed]/65 backdrop-blur-md border-2 border-white/70">
-      <ChatHeader />
+      <ChatHeader
+        variant="user"
+        messageSent={messageSent}
+        userRegData={userRegData}
+      />
       {showEmojis ? (
         <div
           className=" relative w-full h-[20%] pt-3 flex justify-center mb-8
@@ -57,6 +62,7 @@ function UserChatField({
         loadingMore={loadingMore}
         // handleScroll={handleScroll}
         isAtBottomRef={isAtBottomRef}
+        variant="user"
       />
       <ChatForm
         chatText={chatText}
@@ -69,6 +75,7 @@ function UserChatField({
         selectedUser={selectedUser}
         setErrorMess={setErrorMess}
         scrollToBottom={scrollToBottom}
+        variant="user"
       />
       {/* Chat Input */}
     </div>

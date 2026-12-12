@@ -1,24 +1,19 @@
 import React, { useState, useEffect, createContext } from "react";
 import FreeCommentBG from "./FreeCommentBG";
-import chatConvoLogo from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/chatConvoLogo.svg";
-import CommentInfoField from "./CommentInfoField";
-import UserFormInfo from "./UserFormInfo";
 import ChatField from "./ChatField";
-import PickGender from "./PickGender";
 import FreeCommentAppMain from "./FreeCommentAppMain";
 
 export const UsernameContext = createContext();
 
 function FreeCommentApp() {
   const [switchField, setSwitchField] = useState("");
-  const [openUserInfo, setOpenUserInfo] = useState(true);
-  const [hideUserInfo, setHideUserInfo] = useState(true);
   const [passedUsername, setPassedUsername] = useState("");
   const [passedAdminUsername, setPassedAdminUsername] = useState("");
   const [toGender, setToGender] = useState(false);
   const [checkingGender, setCheckingGender] = useState(true);
-  const [genderChecked, setGenderChecked] = useState(false);
+  const [userRegData, setUserRegData] = useState({});
   const [isGender, setIsGender] = useState("");
+  const [status, setStatus] = useState("idle");
 
   useEffect(() => {
     const lastActivity = Number(localStorage.getItem("lastActivity"));
@@ -40,14 +35,21 @@ function FreeCommentApp() {
 
     if (savedUsername) {
       const user = JSON.parse(savedUsername);
+
       setPassedUsername(user.username);
-      setHideUserInfo(false);
+      setUserRegData(user);
+      setIsGender(user.gender);
+      setSwitchField("LoggedIn");
+      setStatus("done");
+      // const user = JSON.parse(savedUsername);
+      // setPassedUsername(user.username);
     }
 
     if (savedAdminUsername) {
       const admin = JSON.parse(savedAdminUsername);
       setPassedAdminUsername(admin.username);
-      setHideUserInfo(false);
+      setSwitchField("AdminLoggedIn");
+      setStatus("done");
     }
 
     // if (savedSwitchField) {
@@ -69,40 +71,6 @@ function FreeCommentApp() {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    if (!passedUsername) return;
-
-    const fetchUser = async () => {
-      setGenderChecked(false);
-      setCheckingGender(true);
-
-      try {
-        const res = await fetch(
-          `${import.meta.env.VITE_API_URL}/get-user?username=${passedUsername}`,
-        );
-        const data = await res.json();
-
-        if (data.user?.gender) {
-          setIsGender(data.user.gender);
-          setToGender(false); // skip selection
-        } else {
-          setToGender(true); // show selection
-        }
-
-        console.log(data.user?.gender);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setCheckingGender(false);
-        setGenderChecked(true);
-      }
-    };
-
-    if (passedUsername) {
-      fetchUser();
-    }
-  }, [passedUsername]);
-
   function handleLogOut() {
     localStorage.removeItem("user");
     localStorage.removeItem("admin");
@@ -112,8 +80,6 @@ function FreeCommentApp() {
     setPassedUsername("");
     setPassedAdminUsername("");
     setSwitchField("");
-    setHideUserInfo(true);
-    setOpenUserInfo(true);
   }
 
   useEffect(() => {
@@ -134,18 +100,24 @@ function FreeCommentApp() {
     };
   }, []);
 
+  console.log(passedUsername);
+
   return (
     <FreeCommentBG>
-      <div className="relative h-full">
+      <div
+        className="relative h-full border-2 border-blue-500 
+      max-xl:flex max-xl:justify-center"
+      >
         {switchField !== "Registered" &&
         switchField !== "LoggedIn" &&
         switchField !== "AdminLoggedIn" ? (
           <div
             className="relative w-1/2 flex items-center justify-center h-full
-          max-2xl:top-7 
-          max-xl:top-22
-          max-lg:top-35
-          max-md:top-0 max-md:w-full
+             max-2xl:border-purple-500
+             max-xl:border-amber-500
+             max-lg:border-green-500 max-lg:w-[55%]
+             max-md:border-red-500
+             max-sm:border-yellow-300
           z
           "
           >
@@ -158,39 +130,10 @@ function FreeCommentApp() {
               setPassedAdminUsername={setPassedAdminUsername}
               setPassedUsername={setPassedUsername}
               setCheckingGender={setCheckingGender}
+              setUserRegData={setUserRegData}
+              status={status}
+              setStatus={setStatus}
             />
-            {/* <div
-              className="absolute flex w-150 left-25 
-            max-2xl:w-145
-            max-xl:w-120 max-xl:left-25 
-            max-lg:left-5
-            max-md:w-full max-md:left-0 max-md:h-full
-            max-sm:left-0 max-sm:h-full max-sm:w-full
-             
-            "
-            >
-              <img
-                src={chatConvoLogo}
-                alt="chatConvoLogo"
-                className=" w-150 mt-5 max-lg:w-120 
-                max-md:hidden"
-              />
-              {openUserInfo ? (
-                <UserFormInfo
-                  setOpenUserInfo={setOpenUserInfo}
-                  setSwitchField={setSwitchField}
-                />
-              ) : (
-                <CommentInfoField
-                  setHideUserInfo={setHideUserInfo}
-                  setPassedUsername={setPassedUsername}
-                  setPassedAdminUsername={setPassedAdminUsername}
-                  setToGender={setToGender}
-                  setCheckingGender={setCheckingGender}
-                  setOpenUserInfo={setOpenUserInfo}
-                />
-              )}
-            </div> */}
           </div>
         ) : (
           <UsernameContext.Provider
@@ -205,6 +148,9 @@ function FreeCommentApp() {
               isGender,
               setIsGender,
               handleLogOut,
+              userRegData,
+              status,
+              setStatus,
             }}
           >
             <ChatField />

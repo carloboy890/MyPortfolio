@@ -13,6 +13,7 @@ function ChatForm({
   selectedUser,
   setErrorMess,
   scrollToBottom,
+  variant,
 }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -45,6 +46,7 @@ function ChatForm({
     setChatText("");
 
     console.log(selectedUser);
+    console.log(passedUsername);
 
     try {
       if (
@@ -88,16 +90,17 @@ function ChatForm({
     }
   };
 
+  const variants = {
+    admin: "rounded-b-[50px] h-full bg-[#e3edd8]/80",
+    user: "bg-[#e3edd8]/80 h-[20%]",
+  };
+
   console.log(switchField);
 
   return (
     <div
-      className={`flex items-center justify-center gap-3 p-4 bg-[#e3edd8]/80 h-[20%] border-green-20
-            ${
-              switchField === "AdminLoggedIn"
-                ? " rounded-b-[50px] h-full bg-[#e3edd8]/80"
-                : " bg-[#e3edd8]/80 h-full"
-            }`}
+      className={`flex items-center justify-center gap-3 p-4 bg-[#e3edd8]/80 border-green-20
+            ${variants[variant]}`}
     >
       <div onClick={() => setShowEmojis((val) => !val)} className="">
         <img

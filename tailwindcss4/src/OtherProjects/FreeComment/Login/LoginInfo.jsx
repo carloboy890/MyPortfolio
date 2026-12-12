@@ -1,31 +1,25 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import CommentAppUsername from "./CommentAppUsername";
-import CommentAppPassword from "./CommentAdminInputField";
-import LoggingInComponent from "./LoggingInComponent";
-import ChatField from "../ChatField";
 import styles from "../FreeCommentApp.module.css";
 import RedirectingComponent from "../RedirectingComponent";
 
 function LoginInfo({
-  setHideInfoField,
-  setHideUserInfo,
   switchField,
   setPassedUsername,
-  setToGender,
   setCheckingGender,
-  setHideBackButton,
-  hideBackButton,
   setSwitchField,
   hideRegLog,
   setHideRegLog,
   status,
   setStatus,
+  setUserRegData,
 }) {
   const [username, setUsername] = useState("");
   const [errorMessSwitch, setErrorMessSwitch] = useState(null);
   const [loginCodeErrorMess, setLoginCodeErrorMess] = useState("");
   const [hideButton, setHideButton] = useState(true);
   const [logSuccess, setLogSuccess] = useState("");
+  const isSubmittingRef = useRef(false);
 
   const step = "loginUser";
 
@@ -48,13 +42,17 @@ function LoginInfo({
     setTimeout(() => {
       setStatus("done");
       setSwitchField("LoggedIn");
-      // setHideInfoField(false);
-      // setHideUserInfo(false);
     }, 8000);
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (isSubmittingRef.current) return;
+
+    isSubmittingRef.current = true;
+
+    setStatus("loading");
 
     try {
       if (step === "loginUser") {
@@ -70,23 +68,34 @@ function LoginInfo({
         );
 
         const data = await response.json();
-        console.log("Users:", data.data);
-        console.log("Admin:", data.adminData);
-        console.log("Message:", data.message);
+        setUserRegData(data?.user);
+        console.log(data?.user);
 
         if (data.code === "USERNAME_REQUIRED") {
           setLoginCodeErrorMess(data.message);
           setErrorMessSwitch(false);
+
+          isSubmittingRef.current = false;
+          setStatus("idle");
+          return;
         }
 
         if (data.code === "NO_USER_FOUND") {
           setLoginCodeErrorMess(data.message);
           setErrorMessSwitch(false);
+
+          isSubmittingRef.current = false;
+          setStatus("idle");
+          return;
         }
 
         if (data.code === "INVALID_USERNAME") {
           setLoginCodeErrorMess(data.message);
           setErrorMessSwitch(false);
+
+          isSubmittingRef.current = false;
+          setStatus("idle");
+          return;
         }
 
         if (data.code === "USER_LOGGED_IN") {
@@ -94,15 +103,21 @@ function LoginInfo({
           localStorage.setItem(
             "user",
             JSON.stringify({
-              username: username,
+              username: data.user.username,
+              gender: data.user.gender,
               role: "user",
             }),
           );
           setCheckingGender(true);
           handleSuccessFlow(data.message);
-          setPassedUsername(data.username);
+          setPassedUsername(data.user?.username);
+          return;
         }
       }
+      setLoginCodeErrorMess("Login failed. Please try again.");
+      setErrorMessSwitch(false);
+      isSubmittingRef.current = false;
+      setStatus("idle");
     } catch (err) {
       console.error("Error connecting to the server:", err);
     }
@@ -113,7 +128,7 @@ function LoginInfo({
       {" "}
       <div
         className=" w-full h-full flex justify-center items-center
-      max-sm:items-center border-1"
+      max-sm:items-center"
       >
         {hideRegLog && (
           <div className="h-[80%] w-[85%] relative z-10 gap-3 flex flex-col items-center justify-center bg-white/80 rounded-4xl p-5 backdrop-blur-[2px] border-4 border-white/100 shadow-2xl shadow-black/10">
@@ -139,12 +154,8 @@ function LoginInfo({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col items-center w-full h-[23%]"
+              className="flex flex-col items-center w-full h-[26%]"
             >
-              {/* {step === "loginUser" &&
-              (status === "loggingIn" ? (
-                <LoggingInComponent />
-              ) : ( */}
               <CommentAppUsername
                 username={username}
                 setUsername={setUsername}
@@ -163,19 +174,19 @@ function LoginInfo({
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
-             ? "bg-gray-300 cursor-wait opacity-70"
+             ? "bg-gray-300 opacity-70 !cursor-wait"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
                     Back
                   </button>
                   <button
-                    disabled={status === "loading"}
+                    disabled={status === "loading" || status === "loggingIn"}
                     type="submit"
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
-             ? "bg-gray-300 cursor-wait opacity-70"
+             ? "bg-gray-300 opacity-70 !cursor-wait"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >

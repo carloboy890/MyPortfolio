@@ -1,72 +1,89 @@
 import React, { createContext } from "react";
-import askMeLogo from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/askMeLogo.svg";
-import communityLogoBlock from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/communityLogoBlock.svg";
-import FreeCommentAppBtn from "./FreeCommentAppBtn";
 import FreeCommentAppBtns from "./FreeCommentAppUtils/FreeCommentAppBtns";
 import styles from "./FreeCommentApp.module.css";
 
 export const SwitchContext = createContext();
 
-function UserFormInfo({ setOpenUserInfo, setSwitchField, switchField }) {
+function UserFormInfo({ setSwitchField, switchField }) {
   console.log(switchField);
   return (
-    <div className="w-[80%] h-full flex gap-2">
+    <div
+      className="w-[80%] h-full flex gap-2
+    max-lg:w-[70%]"
+    >
       <button
         onClick={() => {
           setSwitchField(
             switchField === "AskMe" || switchField === "Community"
-              ? FreeCommentAppBtns[3].text
+              ? FreeCommentAppBtns[3]?.text
               : "AskMe",
           );
         }}
-        className={`${styles.grassGlass} w-1/2 font-bold flex gap-2 justify-center items-center`}
+        className={`${styles.grassGlass} w-1/2 font-bold flex gap-2 justify-center items-center
+        max-md:gap-1`}
       >
         <img
           src={
             switchField === "AskMe"
-              ? FreeCommentAppBtns[3].image
-              : FreeCommentAppBtns[0].image
+              ? FreeCommentAppBtns[3]?.image
+              : FreeCommentAppBtns[0]?.image
           }
           alt={
             switchField === "AskMe"
-              ? FreeCommentAppBtns[3].text
-              : FreeCommentAppBtns[0].text
+              ? FreeCommentAppBtns[3]?.text
+              : FreeCommentAppBtns[0]?.text
           }
-          className="h-8 w-8"
+          className="h-8 w-8
+          max-lg:h-7 max-lg:w-7
+          max-md:h-[40%] max-md:w-[20%]"
         />
-        <span className=" text-[1rem] font-bold ">
+        <span
+          className=" text-[1rem] font-bold
+        max-2xl:text-[0.9rem] 
+        max-lg:text-[0.7rem]
+        max-md:text-[0.55rem]"
+        >
           {switchField === "AskMe"
-            ? FreeCommentAppBtns[3].text
-            : FreeCommentAppBtns[0].text}
+            ? FreeCommentAppBtns[3]?.text
+            : FreeCommentAppBtns[0]?.text}
         </span>
       </button>
       <button
         onClick={() => {
           setSwitchField(
             switchField === "AskMe" || switchField === "Community"
-              ? FreeCommentAppBtns[2].text
+              ? FreeCommentAppBtns[2]?.text
               : "Community",
           );
         }}
-        className={`${styles.grassGlass} ${switchField ? "!cursor-pointer" : "!cursor-not-allowed"} w-1/2 font-bold flex gap-2 justify-center items-center`}
+        disabled={switchField !== "AskMe"}
+        className={`${styles.grassGlass} ${switchField ? "!cursor-pointer" : "!cursor-not-allowed"} w-1/2 font-bold flex gap-2 justify-center items-center cursor-pointer disabled:cursor-not-allowed! disabled:opacity-50
+        max-md:gap-1`}
       >
         <img
           src={
             switchField === "AskMe"
-              ? FreeCommentAppBtns[2].image
-              : FreeCommentAppBtns[1].image
+              ? FreeCommentAppBtns[2]?.image
+              : FreeCommentAppBtns[1]?.image
           }
           alt={
             switchField === "AskMe"
-              ? FreeCommentAppBtns[2].text
-              : FreeCommentAppBtns[1].text
+              ? FreeCommentAppBtns[2]?.text
+              : FreeCommentAppBtns[1]?.text
           }
-          className="h-7 w-8"
+          className="h-7 w-8
+          max-lg:h-6 max-lg:w-7
+          max-md:h-[40%] max-md:w-[20%]"
         />
-        <span className=" text-[1rem] font-bold ">
+        <span
+          className=" text-[1rem] font-bold
+        max-2xl:text-[0.9rem] 
+        max-lg:text-[0.7rem]
+        max-md:text-[0.55rem]"
+        >
           {switchField === "AskMe"
-            ? FreeCommentAppBtns[2].text
-            : FreeCommentAppBtns[1].text}
+            ? FreeCommentAppBtns[2]?.text
+            : FreeCommentAppBtns[1]?.text}
         </span>
       </button>
       {(switchField === "AskMe" || switchField === "Community") && (
@@ -74,19 +91,27 @@ function UserFormInfo({ setOpenUserInfo, setSwitchField, switchField }) {
           onClick={() => {
             setSwitchField(
               switchField === "AskMe" || switchField === "Community"
-                ? FreeCommentAppBtns[4].text
+                ? FreeCommentAppBtns[4]?.text
                 : "Community",
             );
           }}
-          className={`${styles.grassGlass} ${switchField ? "!cursor-pointer" : "!cursor-not-allowed"} w-1/2 font-bold flex gap-2 justify-center items-center`}
+          className={`${styles.grassGlass} ${switchField ? "!cursor-pointer" : "!cursor-not-allowed"} w-1/2 font-bold flex gap-2 justify-center items-center
+          max-md:gap-1`}
         >
           <img
-            src={switchField === "AskMe" && FreeCommentAppBtns[4].image}
-            alt={switchField === "AskMe" && FreeCommentAppBtns[4].text}
-            className="h-6 w-7"
+            src={switchField === "AskMe" && FreeCommentAppBtns[4]?.image}
+            alt={switchField === "AskMe" && FreeCommentAppBtns[4]?.text}
+            className="h-6 w-7
+            max-lg:h-5 max-lg:w-6
+            max-md:h-[40%] max-md:w-[40%]"
           />
-          <span className=" text-[1rem] font-bold ">
-            {switchField === "AskMe" && FreeCommentAppBtns[4].text}
+          <span
+            className=" text-[1rem] font-bold
+          max-2xl:text-[0.9rem] 
+          max-lg:text-[0.7rem]
+          max-md:text-[0.55rem]"
+          >
+            {switchField === "AskMe" && FreeCommentAppBtns[4]?.text}
           </span>
         </button>
       )}

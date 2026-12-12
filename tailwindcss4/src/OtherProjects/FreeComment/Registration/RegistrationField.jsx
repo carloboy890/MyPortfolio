@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import CommentAppUsername from "../Login/CommentAppUsername";
 import CommentAppPassword from "../Login/CommentAdminInputField";
 import CommentInfoField from "../CommentInfoField";
@@ -17,12 +17,15 @@ function RegistrationField({
   hideRegLog,
   status,
   setStatus,
+  setUserRegData,
+  setPassedUsername,
 }) {
   const [username, setUsername] = useState("");
   const [regCodeErrorMess, setRegCodeErrorMess] = useState("");
   const [regSuccess, setRegSuccess] = useState("");
   const [errorMessSwitch, setErrorMessSwitch] = useState(null);
   const [hideButton, setHideButton] = useState(true);
+  const isSubmittingRef = useRef(false);
 
   const step = "regUsername";
 
@@ -40,7 +43,7 @@ function RegistrationField({
 
     setTimeout(() => {
       setHideRegLog(false);
-      setStatus("redirect");
+      setStatus("loggingIn");
       setHideButton(false);
     }, 3000);
 
@@ -53,6 +56,12 @@ function RegistrationField({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (isSubmittingRef.current) return;
+
+    isSubmittingRef.current = true;
+
+    setStatus("loading");
 
     try {
       if (step === "regUsername") {
@@ -68,33 +77,67 @@ function RegistrationField({
         );
 
         const data = await response.json();
-        console.log("Users:", data.data);
-        console.log("Admin:", data.adminData);
-        console.log("Message:", data.message);
+        setUserRegData(data?.user);
 
         if (data.code === "USER_EXISTS") {
           setRegCodeErrorMess(data.message);
           setErrorMessSwitch(false);
+
+          isSubmittingRef.current = false;
+          setStatus("idle");
           return;
         }
 
         if (data.code === "USERNAME_REQUIRED") {
           setRegCodeErrorMess(data.message);
           setErrorMessSwitch(false);
+
+          isSubmittingRef.current = false;
+          setStatus("idle");
           return;
         }
 
         if (data.code === "ADMIN_DETECTED") {
+          isSubmittingRef.current = false;
+          setStatus("idle");
+          return;
+        }
+
+        if (data.code === "GENDER_NOT_FOUND") {
+          setRegCodeErrorMess(data.message);
+          setErrorMessSwitch(false);
+
+          isSubmittingRef.current = false;
+          setStatus("idle");
           return;
         }
 
         if (data.code === "USER_CREATED") {
           // setHideBackButton(false);
+          localStorage.setItem(
+            "user",
+            JSON.stringify({
+              username: data.user.username,
+              gender: data.user.gender,
+            }),
+          );
           handleSuccessFlow(data.success, data.message1);
+          setPassedUsername(data?.user?.username);
+          return;
         }
       }
+      setRegCodeErrorMess("Registration failed. Please try again.");
+      setErrorMessSwitch(false);
+      isSubmittingRef.current = false;
+      setStatus("idle");
     } catch (err) {
       console.error("Error connecting to the server:", err);
+
+      setRegCodeErrorMess("Unable to connect to the server.");
+      setErrorMessSwitch(false);
+
+      isSubmittingRef.current = false;
+      setStatus("idle");
     }
   };
 
@@ -118,7 +161,7 @@ function RegistrationField({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col items-center  w-full h-[35%]"
+              className="flex flex-col items-center  w-full h-[40%]"
             >
               <PickGender isGender={isGender} setIsGender={setIsGender} />
               <CommentAppUsername
@@ -140,7 +183,7 @@ function RegistrationField({
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
-             ? "bg-gray-300 cursor-wait opacity-70"
+             ? "bg-gray-300 opacity-70 !cursor-wait"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
@@ -153,7 +196,7 @@ function RegistrationField({
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
-             ? "bg-gray-300 cursor-wait opacity-70"
+             ? "bg-gray-300 opacity-70 !cursor-wait"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
@@ -164,7 +207,7 @@ function RegistrationField({
             </form>
           </div>
         )}
-        {status === "redirect" && <RedirectingComponent />}
+        {status === "loggingIn" && <RedirectingComponent />}
       </div>
     </>
   );

@@ -8,6 +8,8 @@ function InnerChatBox({
   chatEndRef,
   switchField,
   loadingMore,
+  variant,
+  allMessages,
 }) {
   // const ids = messageSent.map((msg) => msg._id);
 
@@ -23,13 +25,15 @@ function InnerChatBox({
   console.log(messageSent.map((msg) => msg.text));
   console.log(switchField);
 
+  const variants = {
+    admin: "p-5 h-full hide-scrollbar",
+    user: "h-full rounded-none hide-scrollbar",
+  };
+
   return (
     <div
       className={`p-3 flex overflow-y-auto z-2 flex-col justify-end
-        ${switchField === "AdminLoggedIn" ? "p-5 h-full" : "h-full rounded-none"}
-      max-xl:h-[60%] max-xl:w-[97%] hide-scrollbar
-      max-lg:pt-3 max-lg:w-full max-lg:h-[90%]
-      max-md:h-[80%] max-md:w-full`}
+        ${variants[variant]}`}
       ref={chatEndRef}
     >
       {(switchField === "Registered" ||
@@ -48,6 +52,7 @@ function InnerChatBox({
                 key={msg._id}
                 messageSent={msg}
                 firstMess={messageSent}
+                allMessages={allMessages}
                 isMine={
                   passedAdminUsername
                     ? msg.role === "admin" || msg.role === "system"

@@ -13,7 +13,7 @@ function CommentAppUsername({
 }) {
   return (
     <div className="h-full w-full flex text-center justify-center items-center flex-col-reverse">
-      <div className="flex h-full w-[70%]">
+      <div className="flex h-full w-[70%] pl-10">
         <p className=" text-red-700 text-[0.7rem] max-sm:text-[0.6rem] pt-1">
           {switchField === "Register" &&
             (errorMessSwitch ? regSuccess : regCodeErrorMess)}

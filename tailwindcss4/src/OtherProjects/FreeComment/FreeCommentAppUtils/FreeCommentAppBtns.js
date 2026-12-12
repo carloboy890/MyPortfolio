@@ -7,7 +7,7 @@ import GreenAdmin from "../../../assets/Free Comment Imgs/GreenAdminUser.webp";
 const FreeCommentAppBtns = [
   {
     id: 1,
-    text: "Ask Me",
+    text: "Admin Chat",
     image: GreenOnePersonIcon,
   },
   {

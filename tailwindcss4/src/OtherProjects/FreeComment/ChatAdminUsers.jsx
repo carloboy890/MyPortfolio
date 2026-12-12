@@ -123,9 +123,9 @@ function ChatAdminUsers({
               setSelectedUser(user.username);
               setSelectedGender(user.gender);
             }}
-            className="flex h-[15%] w-full border-2 pl-3 bg-linear-to-br from-[#d7edb9] to-[#a9d581] border-white/70 hover:from-[#c5e2a5] hover:to-[#91c36d] transition-all duration-300 ease-in-out cursor-pointer rounded-4xl gap-4 items-center"
+            className="flex h-[17%] shrink-0 pl-3 w-full border-2 bg-linear-to-br from-[#d7edb9] to-[#a9d581] border-white/70 hover:from-[#c5e2a5] hover:to-[#91c36d] transition-all duration-300 ease-in-out cursor-pointer rounded-4xl gap-4 items-center"
           >
-            <div className="rounded-full h-15 w-15 shrink-0 bg-green-500">
+            <div className="rounded-full h-15 w-15">
               <img
                 src={user.gender === "Male" ? maleProfile : femaleProfile}
                 className="h-15 w-15 rounded-full"

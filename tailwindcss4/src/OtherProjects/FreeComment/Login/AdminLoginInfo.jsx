@@ -163,7 +163,7 @@ function AdminLoginInfo({
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
-             ? "bg-gray-300 cursor-wait opacity-70"
+             ? "bg-gray-300 !cursor-wait opacity-70"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >
@@ -175,7 +175,7 @@ function AdminLoginInfo({
                     className={`${styles.grassGlass} h-[70%] w-1/2 font-medium
          ${
            status === "loading"
-             ? "bg-gray-300 cursor-wait opacity-70"
+             ? "bg-gray-300 !cursor-wait opacity-70"
              : "bg-gradient-to-b from-slate-50 to-slate-200 cursor-pointer hover:opacity-90"
          }`}
                   >

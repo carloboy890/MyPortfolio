@@ -18,7 +18,7 @@ import superAngryEmoji from "../../assets/ProjectsLogos/OtherProjectsSVG/Comment
 import thinkingEmoji from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/Emojis/thinkingEmoji.png";
 import { UsernameContext } from "./FreeCommentApp";
 
-function ChatBubble({ isMine, messageSent, firstMess }) {
+function ChatBubble({ isMine, messageSent, firstMess, allMessages }) {
   // const { passedUsername, passedAdminUsername, switchField } =
   //   useContext(UsernameContext);
 
@@ -68,6 +68,10 @@ function ChatBubble({ isMine, messageSent, firstMess }) {
     });
   }
 
+  const latestMessage = allMessages?.at(-1);
+
+  const latestText = latestMessage?.text;
+
   return (
     <div
       className={` flex ${isMine ? "justify-end pb-3" : "justify-start pb-3"} w-full`}
@@ -92,7 +96,7 @@ function ChatBubble({ isMine, messageSent, firstMess }) {
         </div>
 
         <p className="text-sm py-2.5 break-words whitespace-pre-wrap">
-          {renderTextWithEmoji(messageSent.text)}
+          {renderTextWithEmoji(messageSent.text || latestMessage?.text)}
         </p>
       </div>
     </div>
