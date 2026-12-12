@@ -14,7 +14,7 @@ function FreeCommentAppCard(props) {
           alt={props.text}
           className="h-12 w-12
         max-xl:h-10 max-xl:w-10
-        max-md:h-[80%] max-md:w-[90%]"
+        max-md:h-[70%] max-md:w-[80%]"
         />
       </div>
       <span
