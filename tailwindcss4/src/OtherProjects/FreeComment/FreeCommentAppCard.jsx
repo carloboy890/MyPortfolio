@@ -5,7 +5,7 @@ function FreeCommentAppCard(props) {
     <div
       className="bg-white/60 rounded-4xl p-4 backdrop-blur-[2px] border border-white/40 shadow-2xl shadow-black/10 items-center flex flex-col h-full space-y-1.5 w-[30%] text-center
     max-lg:w-[27%] max-lg:rounded-3xl
-    max-md:space-y-0 max-md:w-[23%] max-md:p-2
+    max-md:space-y-1 max-md:w-[23%] max-md:p-2
     max-sm:w-[25%] max-sm:rounded-2xl"
     >
       <div className="max-md:h-[60%]">
@@ -14,7 +14,7 @@ function FreeCommentAppCard(props) {
           alt={props.text}
           className="h-12 w-12
         max-xl:h-10 max-xl:w-10
-        max-md:h-[70%] max-md:w-[80%]"
+        max-md:h-7 max-md:w-7"
         />
       </div>
       <span
