@@ -1,5 +1,4 @@
 import React from "react";
-// import UIUX from "../assets/UIUX.png";
 import myResume from "../../assets/myResume.pdf";
 import { onBtnEnter } from "../aiAssistant/aiUtils/onBtnEnter";
 

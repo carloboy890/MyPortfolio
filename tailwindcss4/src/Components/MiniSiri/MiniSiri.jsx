@@ -11,7 +11,6 @@ import {
 } from "../aiAssistant/aiUtils/clearTimers";
 
 function MiniSiri({
-  homeRef,
   activePage,
   setToClick,
   openAiBot,
@@ -32,18 +31,6 @@ function MiniSiri({
   const [botClickCount, setBotClickCount] = useState(0);
   const showArrowRef = useRef(showArrow);
   const timersRef = useRef(new Set());
-
-  // console.log({
-  //   close,
-  //   hasEntered,
-  //   openAiBubble,
-  //   openMess,
-  //   automationEnabled,
-  //   botClickCount,
-  //   activePage,
-  // });
-
-  console.log(openAiBot);
 
   const text = "Hello";
 
@@ -87,15 +74,6 @@ function MiniSiri({
     cancelTimer({ timerId, timersRef });
   }
 
-  // useEffect(() => {
-  //   clearAllTimers(timersRef);
-  //   setResultMess(null);
-
-  //   return () => {
-  //     clearAllTimers(timersRef);
-  //   };
-  // }, [activePage]);
-
   useEffect(() => {
     clearAllTimers(timersRef);
 
@@ -109,12 +87,6 @@ function MiniSiri({
   }, [activePage]);
 
   useEffect(() => {
-    console.log("Automation effect ran:", {
-      activePage,
-      openMess,
-      automationEnabled,
-      botClickCount,
-    });
     if (!automationEnabled) return;
     messageAutomation({
       activePage,

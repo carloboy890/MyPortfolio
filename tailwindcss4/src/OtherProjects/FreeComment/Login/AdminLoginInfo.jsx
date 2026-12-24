@@ -1,7 +1,5 @@
 import React, { useRef, useState } from "react";
-import CommentAppUsername from "./CommentAppUsername";
 import CommentAdminInputField from "./CommentAdminInputField";
-import LoggingInComponent from "./LoggingInComponent";
 import RedirectingComponent from "../RedirectingComponent";
 import styles from "../FreeCommentApp.module.css";
 
@@ -27,7 +25,6 @@ function AdminLoginInfo({
   function handleSuccessFlow(success) {
     setStatus("loading");
     setErrorMessSwitch(true);
-    console.log(success);
     setTimeout(() => {
       setStatus("success");
       setLogSuccess(success);
@@ -56,6 +53,7 @@ function AdminLoginInfo({
           `${import.meta.env.VITE_API_URL}/adminLogin`,
           {
             method: "POST",
+            credentials: "include",
             headers: {
               "Content-Type": "application/json",
             },

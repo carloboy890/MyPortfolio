@@ -18,7 +18,7 @@ import superAngryEmoji from "../../assets/ProjectsLogos/OtherProjectsSVG/Comment
 import thinkingEmoji from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/Emojis/thinkingEmoji.png";
 import { UsernameContext } from "./FreeCommentApp";
 
-function ChatBubble({ isMine, messageSent, firstMess, allMessages }) {
+function ChatBubble({ isMine, messageSent }) {
   // const { passedUsername, passedAdminUsername, switchField } =
   //   useContext(UsernameContext);
 

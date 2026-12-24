@@ -23,11 +23,3 @@ function WeatherAppCardStyle(props) {
 }
 
 export default WeatherAppCardStyle;
-
-/*<motion.div
-        className="relative cursor-pointer scale-12 hover:scale-15 transition-all duration-500 border-1
-          max-lg:scale-11 z-20"
-        initial={props.initial}
-        animate={props.weatherAppControl}
-        onClick={() => navigate("/weatherApp")}
-      ></motion.div>*/

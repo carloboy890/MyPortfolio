@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import BackButtonAnimation from "../Components/BackButtonAnimation";
 
-function QuizGame(props) {
+function QuizGame() {
   const subjects = ["Science", "Math", "Logic", "Bonus!"];
   const [clickEffect, setClickEffect] = useState(null);
   const [quizBox, setQuizBox] = useState(false);
@@ -144,7 +144,7 @@ function QuizGame(props) {
         </div>
         {mathExplanation && (
           <>
-            {mathData.map((item, i) => (
+            {mathData.map((item) => (
               <div
                 className="p-5 border-1 rounded-4xl h-auto w-310 text-2xl bg-amber-100 text-black"
                 style={{ whiteSpace: "pre-wrap" }}

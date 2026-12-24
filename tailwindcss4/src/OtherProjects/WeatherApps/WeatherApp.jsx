@@ -4,9 +4,7 @@ import WeatherHeader from "./WeatherHeader";
 import WeatherMainCard from "./WeatherMainCard";
 import WeatherSearch from "./WeatherSearch";
 import WeatherSmallCards from "./WeatherSmallCards";
-import RainyDayWallpaper from "../../assets/ProjectsLogos/OtherProjectsSVG/WeatherWallpapers/RainyDayWallpaper.mp4";
 import { mainCities } from "./WeatherDefaultCities";
-import WeatherDefaultTenCities from "./WeatherDefaultTenCities";
 import NightMainCardWeather from "./NightMainCardWeather";
 import { getIsNight } from "./WeatherWallpapers";
 import Lottie from "lottie-react";
@@ -72,10 +70,6 @@ function WeatherApp() {
 
       setError(null);
 
-      // const mainWeather = responses.map((res, i) => ({
-      //   city: getCities[i].name,
-      //   ...res.data,
-      // }));
       const mainWeather = successfulResponses.map((res, i) => ({
         city: getCities[i].name,
         ...res.data,
@@ -104,7 +98,6 @@ function WeatherApp() {
     try {
       const { data } = await axios.get(url);
       setWeather(data?.results || []);
-      console.log("Fetched data:", data?.results);
     } catch (error) {
       console.error(error);
     } finally {

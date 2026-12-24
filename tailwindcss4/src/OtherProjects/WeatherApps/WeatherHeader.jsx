@@ -3,8 +3,6 @@ import WeatherHeaderSmallCards from "./WeatherHeaderSmallCards";
 import BackArrowWeatherApp from "../../assets/ProjectsLogos/OtherProjectsSVG/BackArrowWeatherApp.svg";
 
 function WeatherHeader({ metrics, onBack }) {
-  console.log(metrics);
-
   return (
     <>
       <div

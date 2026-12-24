@@ -8,11 +8,6 @@ const FreeCommentApp = lazy(
 );
 const WeatherApp = lazy(() => import("./OtherProjects/WeatherApps/WeatherApp"));
 const MovieApp = lazy(() => import("./OtherProjects/MovieApps/MovieApp"));
-// import HomeContainer from "./Components/HomeContainer";
-import LoginInfo from "./OtherProjects/FreeComment/Login/LoginInfo";
-import AdminLoginInfo from "./OtherProjects/FreeComment/Login/adminLoginInfo";
-import RegistrationField from "./OtherProjects/FreeComment/Registration/RegistrationField";
-import ChatField from "./OtherProjects/FreeComment/ChatField";
 import { HashRouter as Router, Route, Routes } from "react-router-dom";
 import MusicPlayer from "./Components/MusicPlayer";
 

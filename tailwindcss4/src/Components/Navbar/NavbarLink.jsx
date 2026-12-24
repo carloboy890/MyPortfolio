@@ -1,6 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { FaBars } from "react-icons/fa";
 import { FaHouse } from "react-icons/fa6";
 import { FaUser } from "react-icons/fa6";
 import { FaFolder } from "react-icons/fa6";

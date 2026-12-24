@@ -56,8 +56,6 @@ function MySkills({ isXLBelow }) {
     return () => clearInterval(timedRandom);
   }, []);
 
-  console.log("isXLBelow:", isXLBelow);
-
   return (
     <div
       className="h-full w-full flex justify-center items-center

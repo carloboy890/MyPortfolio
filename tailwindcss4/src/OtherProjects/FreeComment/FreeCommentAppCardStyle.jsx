@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import FreeCommentLogo from "../../assets/ProjectsLogos/OtherProjectsSVG/FreeComment.svg";
 

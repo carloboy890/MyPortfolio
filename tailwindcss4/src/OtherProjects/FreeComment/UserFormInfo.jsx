@@ -5,7 +5,6 @@ import styles from "./FreeCommentApp.module.css";
 export const SwitchContext = createContext();
 
 function UserFormInfo({ setSwitchField, switchField }) {
-  console.log(switchField);
   return (
     <div
       className={`w-[80%] h-full flex gap-2 ${switchField === "AskMe" ? "w-[90%]" : "w-[80%]"}

@@ -3,7 +3,6 @@ import React, { useEffect } from "react";
 import { useState } from "react";
 import HomeContainerCardDesc from "./HomeContainerCardDesc";
 import HomeContainerDesc from "./HomeContainerDesc";
-// import Navbar from "./Navbar";
 import profileHomePic from "../../assets/profileHomePic.svg";
 import reactJSLogoBox from "../../assets/LogoBox/reactJSLogoBox.svg";
 import jsLogoBox from "../../assets/LogoBox/jsLogoBox.svg";

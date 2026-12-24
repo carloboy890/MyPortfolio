@@ -10,7 +10,6 @@ function AdminChatUsers({
   readCounts,
   setReadCounts,
   scrollToBottom,
-  loadMessages,
 }) {
   const [isCountTrue, setIsCountTrue] = useState("");
   const [openChatHead, setOpenChatHead] = useState(true);
@@ -89,8 +88,6 @@ function AdminChatUsers({
     const onlyUserMessages = userMessages.filter(
       (msg) => msg.username === user.username,
     );
-
-    // console.log(`User Messages: ${userMessages.length}`);
 
     const count = onlyUserMessages.length > (readCounts[user.username] || 0);
 

@@ -43,8 +43,6 @@ export const pollMessages = async (
           msg.username === serverMsg.username,
       );
 
-      console.log(tempIndex);
-
       if (tempIndex !== -1) {
         updated[tempIndex] = serverMsg;
       } else {

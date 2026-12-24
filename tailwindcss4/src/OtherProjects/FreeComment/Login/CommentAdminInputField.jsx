@@ -5,7 +5,6 @@ function CommentAdminInputField({
   adminPassword,
   setAdminPassword,
   errorMessSwitch,
-  switchField,
   adminUsername,
   setAdminUsername,
   adminLogSuccess,

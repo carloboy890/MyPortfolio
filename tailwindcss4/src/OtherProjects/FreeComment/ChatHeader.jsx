@@ -1,22 +1,18 @@
-import React, { useState } from "react";
+import React from "react";
 import maleProfile from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/maleProfile.svg";
 import femaleProfile from "../../assets/ProjectsLogos/OtherProjectsSVG/CommentAppWallpaper/femaleProfile.svg";
 import LogoutBtn from "./LogoutBtn";
 
 function ChatHeader({
-  switchField,
   selectedUser,
   selectedGender,
   allMessages,
   variant,
-  messageSent,
   userRegData,
   handleLogOut,
   setStatus,
   isMd,
 }) {
-  console.log(messageSent);
-
   const defaultHead = allMessages?.at(-1);
 
   const dataUsername =
@@ -37,8 +33,6 @@ function ChatHeader({
       headImg: "h-20 w-20 rounded-full",
     },
   };
-
-  console.log(userRegData);
 
   const currentVariant = variants[variant];
 

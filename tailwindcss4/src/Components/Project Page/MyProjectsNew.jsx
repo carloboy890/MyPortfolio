@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import iphoneFrame from "../../assets/iphoneFrame.png";
 import { motion, useInView } from "framer-motion";
-// import VideoGameVid from "../assets/VideoGameVid.gif";
 import GameProjects from "../../GameProject/GameProjects";
 import OtherProjects from "../../OtherProjects/OtherProjects";
 import GameProjects1 from "../../GameProject/GameProjects1";

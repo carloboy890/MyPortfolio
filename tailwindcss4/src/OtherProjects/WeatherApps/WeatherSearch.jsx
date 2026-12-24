@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-
 function WeatherSearch({ getData, setShowSearch, setShow }) {
   const [search, setSearch] = useState("");
   const handleSubmit = (e) => {

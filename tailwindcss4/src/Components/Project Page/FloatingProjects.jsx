@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-// import AiMessages from "./AiMessageDesc";
 import { onBtnEnter } from "../aiAssistant/aiUtils/onBtnEnter";
 
 function FloatingProjects({

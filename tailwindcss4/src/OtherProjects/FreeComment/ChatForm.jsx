@@ -32,9 +32,6 @@ function ChatForm({
 
     // Show immediately
     setMessageSent((prev) => {
-      console.log("PREV:", prev);
-      console.log("TEMP:", tempMessage);
-
       return [...prev, tempMessage];
     });
 
@@ -44,9 +41,6 @@ function ChatForm({
 
     // Clear input immediately
     setChatText("");
-
-    console.log(selectedUser);
-    console.log(passedUsername);
 
     try {
       if (
@@ -72,7 +66,6 @@ function ChatForm({
         );
 
         const data = await response.json();
-        console.log(data.message);
 
         if (data.code === "MESSAGE_FAIL") {
           setErrorMess(data.message);
@@ -94,8 +87,6 @@ function ChatForm({
     admin: "rounded-b-[50px] h-full bg-[#e3edd8]/80",
     user: "bg-[#e3edd8]/80 h-[20%]",
   };
-
-  console.log(switchField);
 
   return (
     <div

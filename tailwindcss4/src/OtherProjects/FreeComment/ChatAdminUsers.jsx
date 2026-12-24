@@ -107,8 +107,6 @@ function ChatAdminUsers({
       (msg) => msg.username === user.username,
     );
 
-    // console.log(`User Messages: ${userMessages.length}`);
-
     const count = onlyUserMessages.length > (readCounts[user.username] || 0);
 
     return {
@@ -117,11 +115,10 @@ function ChatAdminUsers({
       latestTime: userMessages[userMessages.length - 1]?.createdAt || null,
     };
   }
-  console.log();
 
   return (
     <>
-      {users.map((user, i) => {
+      {users.map((user) => {
         const { count, latest, latestTime } = getUserData(user);
 
         function formatMessageTime(dateString) {

@@ -1,15 +1,11 @@
 import React, { useRef, useState } from "react";
 import CommentAppUsername from "../Login/CommentAppUsername";
-import CommentAppPassword from "../Login/CommentAdminInputField";
-import CommentInfoField from "../CommentInfoField";
 import RedirectingComponent from "../RedirectingComponent";
 import styles from "../FreeCommentApp.module.css";
 import PickGender from "../PickGender";
 
 function RegistrationField({
-  setHideInfoField,
   switchField,
-  hideBackButton,
   isGender,
   setIsGender,
   setSwitchField,
@@ -34,7 +30,6 @@ function RegistrationField({
   function handleSuccessFlow(success, message) {
     setStatus("loading");
     setErrorMessSwitch(true);
-    console.log(success);
     setTimeout(() => {
       setStatus("success");
       setRegSuccess(message);
@@ -49,7 +44,6 @@ function RegistrationField({
 
     setTimeout(() => {
       setStatus("done");
-      // setHideInfoField(true);
       setSwitchField("Registered");
     }, 8000);
   }
@@ -113,7 +107,6 @@ function RegistrationField({
         }
 
         if (data.code === "USER_CREATED") {
-          // setHideBackButton(false);
           localStorage.setItem(
             "user",
             JSON.stringify({

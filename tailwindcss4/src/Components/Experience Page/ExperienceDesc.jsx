@@ -1,7 +1,6 @@
 import React from "react";
 import RightArrow from "../assets/RightArrow.png";
 import LeftArrow from "../assets/LeftArrow.png";
-import ContainerCardDesc from "./ContainerCardDesc";
 
 const ExperienceDesc = (props) => {
   return (

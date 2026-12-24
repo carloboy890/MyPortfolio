@@ -6,12 +6,10 @@ import MainBgCover from "../Components/MainBgCover";
 import AboutContainer from "../Components/About Page/AboutContainer";
 import earthGreenBG from "../assets/earthGreenBG.png";
 import Hire from "../Components/Hire Page/Hire.jsx";
-// import MyServices from "../Components/MyServices";
 import MyExperience from "../Components/Experience Page/MyExperience.jsx";
 import MyProjectsNew from "../Components//Project Page/MyProjectsNew";
 import MyContacts from "../Components/Contact Page/MyContacts.jsx";
 import { motion, MotionConfig } from "framer-motion";
-// import NotifContent from "../Components/NotifContent";
 import MiniSiri from "../Components/MiniSiri/MiniSiri.jsx";
 import Experience2 from "../Components/Experience Page/Experience2.jsx";
 import MyService from "../Components/My Service Page/MyService";
@@ -43,7 +41,7 @@ const Home = () => {
   const aboutTimer = useRef(null);
   const hireTimer = useRef(null);
 
-  console.count("Home rendered");
+  // console.count("Home rendered");
   // useEffect(() => {
   //   console.log("Home states changed:", {
   //     isMd,
@@ -81,9 +79,9 @@ const Home = () => {
   //   };
   // }, []);
 
-  useEffect(() => {
-    console.log("openAiBot effect:", openAiBot);
-  }, [openAiBot]);
+  // useEffect(() => {
+  //   console.log("openAiBot effect:", openAiBot);
+  // }, [openAiBot]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -117,9 +115,9 @@ const Home = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  useEffect(() => {
-    console.log("activePage changed to:", activePage);
-  }, [activePage]);
+  // useEffect(() => {
+  //   console.log("activePage changed to:", activePage);
+  // }, [activePage]);
 
   return (
     <div>

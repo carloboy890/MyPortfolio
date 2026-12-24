@@ -145,11 +145,6 @@ function ChatField() {
     }
   }, [messageSent]);
 
-  // localStorage.setItem("switchField", switchField);
-
-  // console.log(passedUsername);
-  // console.log(status);
-
   return (
     <div
       className="relative flex justify-center items-center w-full h-full

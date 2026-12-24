@@ -26,7 +26,6 @@ function LoginInfo({
   function handleSuccessFlow(success) {
     setStatus("loading");
     setErrorMessSwitch(true);
-    console.log(success);
     setTimeout(() => {
       setStatus("success");
       setLogSuccess(success);
@@ -54,14 +53,13 @@ function LoginInfo({
 
     setStatus("loading");
 
-    console.log("API URL:", import.meta.env.VITE_API_URL);
-
     try {
       if (step === "loginUser") {
         const response = await fetch(
           `${import.meta.env.VITE_API_URL}/userLogin`,
           {
             method: "POST",
+            credentials: "include",
             headers: {
               "Content-Type": "application/json",
             },
@@ -71,7 +69,6 @@ function LoginInfo({
 
         const data = await response.json();
         setUserRegData(data?.user);
-        console.log(data?.user);
 
         if (data.code === "USERNAME_REQUIRED") {
           setLoginCodeErrorMess(data.message);

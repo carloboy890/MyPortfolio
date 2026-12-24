@@ -11,20 +11,6 @@ function InnerChatBox({
   variant,
   allMessages,
 }) {
-  // const ids = messageSent.map((msg) => msg._id);
-
-  // const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-
-  // console.log("Duplicates:", duplicates);
-
-  const ids = messageSent.map((msg) => msg._id);
-
-  console.log("Total messages:", ids.length);
-  console.log("Unique messages:", new Set(ids).size);
-
-  console.log(messageSent.map((msg) => msg.text));
-  console.log(switchField);
-
   const variants = {
     admin: "p-5 h-full hide-scrollbar",
     user: "h-full rounded-none hide-scrollbar",

@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import RegistrationField from "./Registration/RegistrationField";
 import LoginInfo from "./Login/LoginInfo";
 import AdminLoginInfo from "./Login/adminLoginInfo";
-import ChatField from "./ChatField";
 import backButton from "../../assets/ProjectsLogos/OtherProjectsSVG/BackArrowWeatherApp.svg";
 import { useNavigate } from "react-router-dom";
 

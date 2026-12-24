@@ -1,5 +1,4 @@
 import React from "react";
-
 import styles from "./FreeCommentApp.module.css";
 
 function PickGender({ setIsGender, isGender }) {

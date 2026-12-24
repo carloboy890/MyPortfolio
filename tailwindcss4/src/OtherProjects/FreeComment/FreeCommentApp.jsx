@@ -2,6 +2,7 @@ import React, { useState, useEffect, createContext } from "react";
 import FreeCommentBG from "./FreeCommentBG";
 import ChatField from "./ChatField";
 import FreeCommentAppMain from "./FreeCommentAppMain";
+import RedirectingComponent from "./RedirectingComponent";
 
 export const UsernameContext = createContext();
 
@@ -14,93 +15,167 @@ function FreeCommentApp() {
   const [userRegData, setUserRegData] = useState({});
   const [isGender, setIsGender] = useState("");
   const [status, setStatus] = useState("idle");
+  const [authLoading, setAuthLoading] = useState(true);
+  const [logoutLoading, setLogoutLoading] = useState(false);
+
+  // useEffect(() => {
+  //   const lastActivity = Number(localStorage.getItem("lastActivity"));
+
+  //   const THIRTY_MINUTES = 30 * 60 * 1000;
+
+  //   if (lastActivity && Date.now() - lastActivity > THIRTY_MINUTES) {
+  //     localStorage.removeItem("user");
+  //     localStorage.removeItem("admin");
+  //     localStorage.removeItem("switchField");
+  //     localStorage.removeItem("lastActivity");
+
+  //     return;
+  //   }
+
+  //   const savedUsername = localStorage.getItem("user");
+  //   const savedAdminUsername = localStorage.getItem("admin");
+
+  //   if (savedUsername) {
+  //     const user = JSON.parse(savedUsername);
+
+  //     setPassedUsername(user.username);
+  //     setUserRegData(user);
+  //     setIsGender(user.gender);
+  //     setSwitchField("LoggedIn");
+  //     setStatus("done");
+  //   }
+
+  //   if (savedAdminUsername) {
+  //     const admin = JSON.parse(savedAdminUsername);
+  //     setPassedAdminUsername(admin.username);
+  //     setSwitchField("AdminLoggedIn");
+  //     setStatus("done");
+  //   }
+  // }, []);
 
   useEffect(() => {
-    const lastActivity = Number(localStorage.getItem("lastActivity"));
+    async function checkAuthentication() {
+      try {
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/auth/me`,
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
 
-    const THIRTY_MINUTES = 30 * 60 * 1000;
+        if (!response.ok) {
+          setSwitchField("");
+          return;
+        }
 
-    if (lastActivity && Date.now() - lastActivity > THIRTY_MINUTES) {
-      localStorage.removeItem("user");
-      localStorage.removeItem("admin");
-      localStorage.removeItem("switchField");
-      localStorage.removeItem("lastActivity");
+        const data = await response.json();
+        console.log(data);
 
-      return;
-    }
-
-    const savedUsername = localStorage.getItem("user");
-    const savedAdminUsername = localStorage.getItem("admin");
-    // const savedSwitchField = localStorage.getItem("switchField");
-
-    if (savedUsername) {
-      const user = JSON.parse(savedUsername);
-
-      setPassedUsername(user.username);
-      setUserRegData(user);
-      setIsGender(user.gender);
-      setSwitchField("LoggedIn");
-      setStatus("done");
-      // const user = JSON.parse(savedUsername);
-      // setPassedUsername(user.username);
-    }
-
-    if (savedAdminUsername) {
-      const admin = JSON.parse(savedAdminUsername);
-      setPassedAdminUsername(admin.username);
-      setSwitchField("AdminLoggedIn");
-      setStatus("done");
-    }
-
-    // if (savedSwitchField) {
-    //   setSwitchField(savedSwitchField);
-    // }
-  }, []);
-
-  useEffect(() => {
-    const THIRTY_MINUTES = 30 * 60 * 1000;
-
-    const interval = setInterval(() => {
-      const lastActivity = Number(localStorage.getItem("lastActivity"));
-
-      if (lastActivity && Date.now() - lastActivity > THIRTY_MINUTES) {
-        handleLogOut();
+        if (data.success && data.user) {
+          if (data.user.role === "admin") {
+            setPassedAdminUsername(data.user.username);
+            setSwitchField("AdminLoggedIn");
+            setStatus("done");
+          } else if (data.user.role === "user") {
+            setPassedUsername(data.user.username);
+            setUserRegData(data.user);
+            setIsGender(data.user.gender);
+            setSwitchField("LoggedIn");
+            setStatus("done");
+          }
+        }
+      } catch (err) {
+        console.error("Authentication error:", err);
+      } finally {
+        setAuthLoading(false);
       }
-    }, 60000); // every minute
+    }
 
-    return () => clearInterval(interval);
+    checkAuthentication();
   }, []);
 
-  function handleLogOut() {
-    localStorage.removeItem("user");
-    localStorage.removeItem("admin");
-    localStorage.removeItem("switchField");
-    localStorage.removeItem("lastActivity");
+  // useEffect(() => {
+  //   const THIRTY_MINUTES = 30 * 60 * 1000;
 
-    setPassedUsername("");
-    setPassedAdminUsername("");
-    setSwitchField("");
+  //   const interval = setInterval(() => {
+  //     const lastActivity = Number(localStorage.getItem("lastActivity"));
+
+  //     if (lastActivity && Date.now() - lastActivity > THIRTY_MINUTES) {
+  //       handleLogOut();
+  //     }
+  //   }, 60000); // every minute
+
+  //   return () => clearInterval(interval);
+  // }, []);
+
+  async function handleLogOut() {
+    if (logoutLoading) return;
+
+    setLogoutLoading(true);
+
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/auth/logout`,
+        {
+          method: "POST",
+          credentials: "include",
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error("Logout failed");
+      }
+
+      setPassedUsername("");
+      setPassedAdminUsername("");
+      setSwitchField("");
+      setStatus("idle");
+      setUserRegData({});
+      setIsGender("");
+      setToGender(false);
+      setCheckingGender(true);
+    } catch (err) {
+      console.error("Logout error:", err);
+    } finally {
+      setLogoutLoading(false);
+    }
+
+    // localStorage.removeItem("user");
+    // localStorage.removeItem("admin");
+    // localStorage.removeItem("switchField");
+    // localStorage.removeItem("lastActivity");
+
+    // setPassedUsername("");
+    // setPassedAdminUsername("");
+    // setSwitchField("");
   }
 
-  useEffect(() => {
-    const updateActivity = () => {
-      localStorage.setItem("lastActivity", Date.now());
-    };
+  // if (authLoading) {
+  //   return (
+  //     <FreeCommentBG>
+  //       <RedirectingComponent />
+  //     </FreeCommentBG>
+  //   );
+  // }
 
-    updateActivity();
+  // useEffect(() => {
+  //   const updateActivity = () => {
+  //     localStorage.setItem("lastActivity", Date.now());
+  //   };
 
-    const events = ["click", "mousemove", "keydown", "scroll", "touchstart"];
+  //   updateActivity();
 
-    events.forEach((event) => window.addEventListener(event, updateActivity));
+  //   const events = ["click", "mousemove", "keydown", "scroll", "touchstart"];
 
-    return () => {
-      events.forEach((event) =>
-        window.removeEventListener(event, updateActivity),
-      );
-    };
-  }, []);
+  //   events.forEach((event) => window.addEventListener(event, updateActivity));
 
-  console.log(passedUsername);
+  //   return () => {
+  //     events.forEach((event) =>
+  //       window.removeEventListener(event, updateActivity),
+  //     );
+  //   };
+  // }, []);
 
   return (
     <FreeCommentBG>
@@ -108,9 +183,11 @@ function FreeCommentApp() {
         className="relative h-full
       max-xl:flex max-xl:justify-center"
       >
-        {switchField !== "Registered" &&
-        switchField !== "LoggedIn" &&
-        switchField !== "AdminLoggedIn" ? (
+        {authLoading || logoutLoading ? (
+          <RedirectingComponent />
+        ) : switchField !== "Registered" &&
+          switchField !== "LoggedIn" &&
+          switchField !== "AdminLoggedIn" ? (
           <div
             className="relative flex items-center justify-center h-full w-[47%]
              max-2xl:border-purple-500

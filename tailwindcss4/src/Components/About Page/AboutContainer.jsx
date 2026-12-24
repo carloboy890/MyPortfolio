@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import "./AboutContainer.css";
 import pic3 from "../../assets/pic3.jpg";
 import LineStyle from "../LineStyle";
@@ -12,14 +12,6 @@ const AboutContainer = ({
   setOnBtnSwitch,
   aboutTimer,
 }) => {
-  console.log("About Page rendered", {
-    activePage,
-    aboutTimer,
-  });
-
-  useEffect(() => {
-    console.log("AboutContainer effect ran");
-  }, [activePage, aboutTimer]);
   return (
     <>
       {/* main container */}

@@ -1,16 +1,8 @@
 import React, { useRef, useEffect } from "react";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { motion, MotionConfig } from "framer-motion";
-import { page2Mess } from "../aiAssistant/aiUtils/aiPage2to6";
 
-function AiBot({
-  openAiBot,
-  setOpenMess,
-  activePage,
-  setResultMess,
-  setBotClickCount,
-  aboutTimer,
-}) {
+function AiBot({ openAiBot, setOpenMess, activePage, setBotClickCount }) {
   const isBotBusy = useRef(false);
   const botTimer = useRef(null);
   const unlockTimer = useRef(null);

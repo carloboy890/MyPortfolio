@@ -1,6 +1,5 @@
 import React from "react";
 import { easeInOut, motion } from "framer-motion";
-import AiMessages from "./AiMessageDesc";
 
 function AiMessageBubble({ resultMess }) {
   const sentence = {
