@@ -1,4 +1,5 @@
 import express from "express";
+import { verifyToken } from "../utils/jwt.utils.js";
 
 export default function userRoutes(db) {
   const router = express.Router();
@@ -74,6 +75,24 @@ export default function userRoutes(db) {
   router.get("/userLogin", async (req, res) => {
     const users = await db.collection("users").find().toArray();
     res.json(users);
+  });
+
+  //JWT Verify
+
+  router.get("/auth/me", verifyToken, (req, res) => {
+    console.log(req.user.username);
+    console.log(req.user.gender);
+    console.log(req.user.role);
+
+    return res.json({
+      success: true,
+      user: {
+        userId: req.user.userId,
+        username: req.user.username,
+        gender: req.user.gender,
+        role: req.user.role,
+      },
+    });
   });
 
   return router;

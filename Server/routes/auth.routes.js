@@ -1,5 +1,11 @@
 import express from "express";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import {
+  generateToken,
+  setTokenCookie,
+  cookieOptions,
+} from "../utils/jwt.utils.js";
 import {
   checkUsername,
   checkUserExists,
@@ -82,6 +88,19 @@ export default function authRoutes(db) {
 
         const gender = req.existingUser.gender;
 
+        // NEW: Generate JWT
+        const token = generateToken({
+          _id: req.existingUser._id,
+          username: req.existingUser.username,
+          gender: req.existingUser.gender,
+          role: "user",
+        });
+
+        // NEW: Store JWT in HttpOnly cookie
+        setTokenCookie(res, token);
+
+        console.log(setTokenCookie);
+
         return res.json({
           success: true,
           code: "USER_LOGGED_IN",
@@ -117,6 +136,16 @@ export default function authRoutes(db) {
           });
         }
 
+        // NEW: Generate JWT
+        const token = generateToken({
+          _id: req.existingAdmin._id,
+          username: req.existingAdmin.adminUsername,
+          role: "admin",
+        });
+
+        // NEW: Store JWT in HttpOnly cookie
+        setTokenCookie(res, token);
+
         return res.json({
           success: true,
           adminUsername: adminUsername,
@@ -129,6 +158,17 @@ export default function authRoutes(db) {
       }
     },
   );
+
+  //JWT CLEARING
+
+  router.post("/auth/logout", (req, res) => {
+    res.clearCookie("token", cookieOptions());
+
+    return res.json({
+      success: true,
+      message: "Logged out successfully",
+    });
+  });
 
   return router;
 }
